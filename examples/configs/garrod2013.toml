@@ -1,0 +1,19 @@
+scenario = "garrod2013"
+seed = 13
+
+[physics]
+temperature_K = 10.0
+gas_density_cm3 = 2.0e4
+
+[grain]
+radius_atoms = 5
+
+[run]
+end_time_yr = 5.0
+output_points = 25
+max_events = 200000
+
+[output]
+directory = "examples/outputs"
+prefix = "garrod2013"
+include_fixed_xyz = true

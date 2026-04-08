@@ -1,0 +1,26 @@
+scenario = "clements2018"
+seed = 21
+
+[physics]
+temperature_K = 30.0
+deposition_rate_cm2_s = 1.0e13
+angle_mode = "background"
+incidence_angle_deg = 60.0
+
+[grain]
+surface_nx = 40
+surface_ny = 40
+monolayers = 5
+
+[relaxation]
+alpha = 0.7
+beta = 0.75
+
+[run]
+output_points = 20
+max_events = 20000
+
+[output]
+directory = "examples/outputs"
+prefix = "clements2018"
+include_fixed_xyz = true

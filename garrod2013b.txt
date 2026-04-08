@@ -1,0 +1,898 @@
+The Astrophysical Journal, 778:158 (14pp), 2013 December 1                                                                             doi:10.1088/0004-637X/778/2/158
+
+C 2013. The American Astronomical Society. All rights reserved. Printed in the U.S.A.
+
+
+
+
+                         THREE-DIMENSIONAL, OFF-LATTICE MONTE CARLO KINETICS SIMULATIONS
+                               OF INTERSTELLAR GRAIN CHEMISTRY AND ICE STRUCTURE
+                                                                                        Robin T. Garrod
+                           Center for Radiophysics and Space Research, Cornell University, Ithaca, NY 14853-6801, USA; rgarrod@astro.cornell.edu
+                                             Received 2013 June 27; accepted 2013 September 29; published 2013 November 13
+
+                                                                   ABSTRACT
+              The first off-lattice Monte Carlo kinetics model of interstellar dust grain surface chemistry is presented. The
+              positions of all surface particles are determined explicitly, according to the local potential minima resulting
+              from the pair-wise interactions of contiguous atoms and molecules, rather than by a pre-defined lattice structure.
+              The model is capable of simulating chemical kinetics on any arbitrary dust grain morphology, as determined by
+              the user-defined positions of each individual dust grain atom. A simple method is devised for the determination
+              of the most likely diffusion pathways and their associated energy barriers for surface species. The model is applied
+              to a small, idealized dust grain, adopting various gas densities and using a small chemical network. Hydrogen and
+              oxygen atoms accrete onto the grain to produce H2 O, H2 , O2 , and H2 O2 . The off-lattice method allows the ice
+              structure to evolve freely; the ice mantle porosity is found to be dependent on the gas density, which controls the
+              accretion rate. A gas density of 2 × 104 cm−3 , appropriate for dark interstellar clouds, is found to produce a fairly
+              smooth and non-porous ice mantle. At all densities, H2 molecules formed on the grains collect within the crevices
+              that divide nodules of ice and within micropores (whose extreme inward curvature produces strong local potential
+              minima). The larger pores produced in the high-density models are not typically filled with H2 . Direct deposition of
+              water molecules onto the grain indicates that amorphous ices formed in this way may be significantly more porous
+              than interstellar ices that are formed by surface chemistry.
+              Key words: astrochemistry – dust, extinction – ISM: abundances – ISM: molecules – molecular processes
+              Online-only material: animations, color figures
+
+
+
+                                 1. INTRODUCTION                                                  within the ices (Taquet et al. 2012) have demonstrated
+                                                                                                  significant—albeit moderate—effects in each case. These mod-
+   Chemistry on dust grain surfaces is crucial to the chemical                                    els combine rate equation-based treatments of the chemical ki-
+evolution and enrichment of the interstellar medium. The                                          netics with generic assumptions regarding the characteristics of
+simplest and most abundant interstellar molecule, H2 , has long                                   the pores. Experiments on ice mixtures (Collings et al. 2004;
+been known to form exclusively on dust grain surfaces (Gould                                      Fayolle et al. 2012) have also shown that pores in laboratory
+& Salpeter 1963) before rapidly returning to the gas phase,                                       water ice mixtures may absorb more volatile species, such as
+where it participates in ion-molecule reactions that may increase                                 CO and CO2 , to be released at higher temperatures. Amorphous
+the chemical complexity of the gas phase (Dalgarno & Black                                        solid water (ASW) ices formed in the laboratory by deposi-
+1976). However, in both quiescent clouds and in protostellar                                      tion of water molecules directly onto a cold substrate show a
+envelopes, accretion onto the grains of gas-phase atoms and                                       large degree of microporosity, defined as pores with diameter
+molecules also leads to the build-up of molecular ice mantles                                     <20 Å (Raut et al. 2007 and references therein); however, it is
+(e.g., Whittet et al. 1989; Chiar et al. 1995; Gibb et al. 2000;                                  unclear whether ices formed by such means are representative
+Boogert et al. 2008). The observed dust grain ices are composed                                   of the structure of interstellar dust grain ices formed largely by
+primarily of water ice (H2 O), as well as other simple hydrides                                   surface-chemical processes over many thousands of years.
+such as methane (CH4 ) and ammonia (NH3 ) and other organic                                          The large-scale morphology of interstellar dust grains is
+species including carbon monoxide (CO) and carbon dioxide                                         also likely to be important to the ice chemistry and structure.
+(CO2 ). These ices are understood to form primarily at low dust                                   Interplanetary dust grains appear to be irregular in shape and
+temperatures (∼10–20 K), with the hydrides forming mainly by                                      interstellar dust models imply “fluffy” morphologies (Mathis
+the surface diffusion and repetitive addition of atomic hydrogen                                  1996); interstellar dust coagulation simulations also appear
+to other atoms (e.g., Hasegawa et al. 1992). Atomic H remains                                     to confirm this view (Ossenkopf 1993; Ormel et al. 2009).
+significantly mobile even at low temperatures (e.g., Manicò et al.                               The chemical implications of such morphologies cannot be
+2001), which allows it to diffuse around the surface of the grain                                 investigated using current dust grain chemical models, which
+(or the surface of the ice mantle), thermally hopping from one                                    do not specify actual grain shapes.
+binding site (i.e., potential well) to another, until it meets a                                     Various models currently exist for the simulation of inter-
+reactive species and forms a new molecule. Solid-phase water,                                     stellar dust grain surface chemistry, which may be divided into
+thus formed, may account for the majority of the oxygen budget                                    broad two groups. The most common group uses generalized
+in many dense interstellar regions.                                                               reaction rates for surface species, based on representative values
+   The porosity of both the dust grain ices and of the grains                                     for the binding energies and surface-diffusion barriers for each
+themselves has recently been suggested to be an important                                         atom or molecule. This chemical system may be simulated using
+influence on grain-surface chemistry. Chemical models that                                        either numerical solver routines to integrate ordinary differential
+treat the formation of H2 within pores in the grains (Perets &                                    equations (e.g., Hasegawa et al. 1992; Garrod & Herbst 2006;
+Biham 2006) and the formation of other molecules in pores                                         Garrod 2013) or using Monte Carlo (MC) techniques (Charnley
+
+                                                                                              1
+The Astrophysical Journal, 778:158 (14pp), 2013 December 1                                                                                       Garrod
+
+2001; Vasyunin et al. 2009; Vasyunin & Herbst 2013). How-                                                            (b)
+                                                                             (a)
+ever, in either case, little structural information about the ice
+can be obtained, because the positions of atoms and molecules
+are not explicitly modeled, other than (in some cases) by depth.
+Furthermore, the effects of local binding properties of the sur-
+face (caused by its shape or molecular composition) cannot be
+accounted for by this approach; the models implicitly assume
+a perfectly smooth grain with uniform binding. Unfortunately,
+heterogeneous surface effects appear to be important, even in
+very simple systems such as that of H2 formation on the simplest
+                                                                             (c)                                    (d)
+non-smooth surface (Cuppen & Garrod 2011).
+   The other type of model uses a microscopically exact ki-
+netic MC approach (Chang et al. 2005; Cuppen & Herbst 2007;
+Cuppen et al. 2009), which allows the behavior of each in-
+dividual surface particle to be simulated. These models begin
+with a square section of grain surface, with periodic boundary
+conditions to imitate the closed surface of a dust grain. Using
+a so-called on-lattice approach, atoms and molecules on the
+surface are allowed to diffuse between pre-defined lattice posi-
+tions, with diffusion barriers and binding energies dependent on           Figure 1. (a) Small, idealized grain used in this model, with simple cubic
+the pair-wise interactions between species in adjacent binding             structure; (b) simulation, with two oxygen (red) atoms and one hydrogen (white)
+sites. Every diffusion, desorption, accretion, and reaction event          atom accreted from the gas phase and bound to the surface; (c) the hydrogen
+                                                                           atom has diffused across grain surface to meet an oxygen atom, forming OH; (d)
+is treated explicitly; consequently, the method is more compu-             an oxygen atom has accreted, diffused, and reacted with another oxygen atom
+tationally demanding than those based on simple rate equations             to form O2 , then another hydrogen atom has landed, to react with OH, forming
+and requires a simpler network of species and reactions.                   H2 O.
+   While the latter method produces valuable structural informa-           (An animation and a color version of this figure are available in the online
+tion, it retains several limitations. The use of an on-lattice ap-         version of the journal, showing one thermal hop per frame.)
+proach means that the surface species are not fully free to adapt
+their positions to local conditions and the sizes of individual
+molecules are not taken into account in any way. Furthermore,                 Results are presented for a preliminary version of the new
+the method does not treat chemistry on a three-dimensional grain           model, as applied to a range of gas densities, using a simple
+surface and so the effects of large-scale grain morphologies on            chemical network and a small, idealized dust grain. Future work
+the surface chemistry and ice structure cannot be investigated.            will consider the parameter space in greater depth.
+   An off-lattice approach requires information concerning the                Section 2 details the new method; the results are presented in
+possible diffusion pathways of a surface particle, as well as its          Section 3. A discussion of the model and its initial results are
+final position, as these considerations are no longer guided by the        provided in Section 4. The conclusions of this work are outlined
+fixed lattice. Off-lattice techniques have been used in other fields       in Section 5.
+(e.g., Konwar et al. 2011 and references therein), using pre-
+calculated, generic diffusion pathways. Such information may                       2. METHOD: MONTE CARLO SIMULATIONS
+be obtained through intensive molecular dynamics calculations
+and incorporated into kinetic MC models of diffusion on regular               The model presented here is used to trace the microscopic
+surface structures. However, for an amorphous ice surface,                 chemical kinetics that occur on an interstellar dust grain/ice
+composed of multiple different chemical species, the number                surface as the result of the accretion and diffusion of atoms
+of calculations and data to be stored using such a method would            derived from the gas phase. The model starts with a three-
+be extremely large. The long timescales involved in interstellar           dimensional dust grain (see Figure 1), whose surface is explicitly
+chemistry would also likely make such intensive approaches                 defined by the positions of the constituent atoms. The arrival
+prohibitively slow.                                                        of a particle from the gas phase results in its binding in
+   Here, a new off-lattice astrochemical kinetic MC model                  a local potential minimum, whose position and strength are
+of interstellar grain-surface chemistry is presented. A simple             determined by the combined pair-wise interaction potentials
+method is devised for the ad hoc calculation of the post-                  between the particle and the nearest surface atoms. The number
+hop positions of diffusing particles, under the assumption                 of surface binding partners is dependent on the morphology of
+that thermal hopping occurs through easily identified surface              the surface, including the presence of other accreted surface
+potential saddle points. Particle positions are determined by              particles. The strength of the pair-wise interaction potential
+local minima in the surface potentials felt by individual particles,       between specific chemical species is defined explicitly within
+as defined by the binding partners of each surface species. In             the model (see Table 1). Binding is treated as a “physisorption”
+this way, the positions and chemical kinetics of every particle on         or van der Waals-type interaction. No chemical bonding to the
+a dust grain may be traced as atoms accrete from the gas phase             grain surface itself is considered.
+and an ice mantle is formed. The model allows chemistry to                    In general, a surface particle may undergo thermal desorption
+be simulated on a three-dimensional dust grain of arbitrary size           into the gas phase or may diffuse to a binding site (i.e., surface
+and shape, whose surface is explicitly defined by the positions            potential minimum) adjacent to its current location via thermal
+of its constituent atoms. The morphology and porosity of the               hopping. The interaction potentials felt by the particle determine
+resultant ice structure is determined purely by the chemical               the rates at which such processes may occur and thus determine
+kinetic processes occurring on the grain/ice surface.                      the competition with similar processes for other surface species
+
+                                                                       2
+The Astrophysical Journal, 778:158 (14pp), 2013 December 1                                                                                        Garrod
+
+                                    Table 1                                          Δt = − ln(Nran,2 )/Rtot . The populations, positions, rates, or any
+                Pair-wise Interaction Potentials, in Units of K                      other relevant information for each affected chemical species
+        Grain        H       H2      O        O2       OH         H2 O   H2 O2       is then updated and the above steps are repeated until the user-
+                                                                                     defined end time of the simulation is reached. In the model, this
+H        100       100      50      100      100      100          100    100
+H2        50        50      50       50       50       50           50     50
+                                                                                     method is used to determine the overall sequence of thermal
+O        200       100      50      200      200      200          200    200        hopping, reaction, desorption, or accretion of every surface
+O2       300       100      50      200      300      300          300    300        atom/molecule, according to their individual rates.
+OH       400       100      50      200      300      400          500    600
+H2 O     500       100      50      200      300      500         1000   1000               2.2. Generation of an Idealized Interstellar Grain
+H2 O2    600       100      50      200      300      600         1000   1200
+                                                                                        The new model explicitly takes into account the positions of
+                                                                                     particles on the grain surface, without using a pre-determined
+                                                                                     position lattice. However, it does require the grain-surface
+or with further accretion from the gas phase. Details of each of                     structure to be defined initially. The model will allow chemical
+these model elements are presented in the subsections below.                         simulations on any arbitrary grain size and structure.
+   In this preliminary model, all atoms and molecules—                                  For this purpose, a simple code has been constructed to pro-
+including atoms that constitute the dust grain itself—are as-                        duce coordinates for every atom in an approximately spherical
+signed a uniform radius, with an assumption of spherical sym-                        dust grain of radius 5 atoms; see Figure 1. The grain may be sim-
+metry. Experimentally determined characteristic radii for water                      plistically considered to be composed of carbon atoms, although
+molecules, which comprise the majority of the dust grain sur-                        the purpose of the generated grain is to provide a simple surface
+face ice in the models presented here, are dependent on the                          structure upon which the new model may be initially tested.
+overall ice structure. Measured values for the intermolecular                        Atoms are positioned in a simple cubic structure and assigned
+distance in ASW ice can range to as high as 3.3 Å (Angell                            the representative radius of 1.6 Å (which varies only slightly
+2004), while static, non-polarizable water models produce val-                       from the canonical van der Waals radius for carbon atoms of
+ues around 3.16 Å (Vega et al. 2009), with radii centered on                         1.70 Å; Bondi 1964). The grain has a diameter of approximately
+the oxygen atom. An intermolecular spacing of σ = 3.2 Å is                           32 Å. Future applications of the generating code will be used
+chosen for the current model, which for practical purposes de-                       to produce alternative/arbitrary grain sizes and morphologies,
+fines the hard-sphere radius of a water molecule to be 1.6 Å;                        as well as more specific surface structures, compositions, and
+this value is applied to all other chemical species. Canonical                       atomic sizes.
+van der Waals radii for oxygen and hydrogen atoms are 1.52 Å                                       2.3. Accretion of Gas-phase Species
+and 1.20 Å, respectively (Bondi 1964). The choice of a water-
+specific generic value ensures that the sizes of the dust grain ice                     The total rate of accretion of gas-phase material onto the grain
+mantles produced by the models are appropriate. Future models                        is dependent on the cross section presented by the grain and
+will incorporate van der Waals radii from the literature, allowing                   its surface ice mantle. In simpler models, this rate is typically
+the ice structure to reflect more accurately the varying sizes of                    approximated by assuming a spherical grain, using a mean
+the constituent atoms and molecules.                                                 radius corresponding to either a bare grain (Hasegawa et al.
+                                                                                     1992) or the combined grain and mantle (Acharyya et al. 2011).
+                         2.1. Numerical Method                                          However, unlike most past models, the new method explicitly
+                                                                                     tracks the position of each surface species and allows the non-
+   The model adopts the numerical MC approach suggested and                          uniform build-up of surface structures. Thus, the treatment of
+proved by Gillespie (1976) and outlined below; the general                           accretion adopted in this model must account for the trajectory
+method has been successfully used in the past for astrochemical                      of the incoming particle as well as the rate.
+simulations by several authors (e.g., Charnley 2001; Chang et al.                       In the new model, accretion from the gas phase is handled in
+2005; Cuppen & Herbst 2007; Vasyunin et al. 2009). In common                         several stages; first, a basic accretion rate is constructed for each
+with the work of Cuppen & Herbst, the new model takes a                              gas-phase chemical species, based on the cross section of the
+microscopic view of the grain-surface chemistry, but otherwise                       smallest sphere that can contain the entire grain and ice mantle.
+uses a new methodology for the treatment of the chemistry and                        Following Hasegawa et al. (1992),
+the physical positions of atoms and molecules on the grain.
+   Gillespie (1976) treats the time evolution of a chemical kinetic                                     Racc (i) = σsphere v(i) n(i)                (1)
+system as a series of consecutive events. The two key quantities
+to be determined by the probabilistic approach at any time,                          for the sphere bounding a single dust grain, where v(i) and
+t, are (1) which event occurs next and (2) how much time                             n(i) are the thermal velocity and concentration of the accreting
+elapses between this and the previous event. To determine this                       gas-phase species, i, and σsphere = π r 2 , where r is the radius
+information, each possible chemical process, i, is assigned a                        of the sphere. (Because the bounding sphere is by definition
+rate, Ri (in units of s−1 ). In the new model, such processes                        larger than the combined mantle and dust grain, this basic rate is
+include an accretion event, a desorption event, or an individual                     larger than the effective rate ultimately produced by the model,
+thermal hop from one binding site to another; in the case of                         as explained below). An independent accretion rate for each
+desorption and diffusion, specific rates are calculated for each                     gas-phase species is constructed in this way.
+individual surface particle. Following Gillespie, each process                          At such time that the MC routine selects, according to the rate
+is then assigned a probability equal to its own rate divided                         given by Equation (1), the accretion of a particular species to be
+by the sum of all rates, Rtot . A computer-generated random                          the next process in the sequence, a randomized entry point into
+number, 0 ⩽ Nran,1 < 1, then chooses from these probabilities                        the bounding sphere is then generated in spherical coordinates:
+which process will occur next. Another random number, Nran,2 ,
+determines the time elapsed since the last event, equal to                                                     θ = 2 π Nran,3 ,                       (2)
+
+                                                                                 3
+The Astrophysical Journal, 778:158 (14pp), 2013 December 1                                                                          Garrod
+
+                    φ = cos−1 (2 Nran,4 − 1),                  (3)        the accretion rates described above). From here, a random
+                                                                          selection is made between desorption and each and every
+where Nran,3 and Nran,4 are random numbers between 0 and 1.               diffusion process that the chosen particle may undergo, weighted
+Equations (2) and (3) result in a uniform distribution of points          according to each individual rate. This two-stage approach is
+over the surface of the bounding sphere.                                  necessary because, for example, the probability that a particle
+   Expressions of the same form as Equations (2) and (3),                 attains sufficient energy to diffuse also contains the small
+using new random numbers, are then used to determine a                    probability that it attains sufficient energy to desorb entirely;
+trajectory for the incoming particle that is randomized over              Equation (4) represents the rate at which a particle reaches
+solid angle. However, only inward trajectories are considered             an energy of Ej or higher. These processes are therefore in
+(outward trajectories are reversed to point inward), thus avoiding        competition with one another and must be treated as such. In
+the double counting of cases where a particle enters from an              the same way, for the case of a particle that has, for example,
+alternative point on the sphere.                                          four available diffusion paths with equal energy barriers, the
+   The randomly generated trajectory is traced through the                diffusion rate is not increased four-fold, but split four ways.
+interior of the sphere until a grain/ice particle is met by the              The atoms that constitute the dust grain surface itself are not
+incoming particle. At this stage, the accretion is judged to be           allowed to diffuse or desorb, but do contribute to the binding
+successful and another routine finds the nearest potential well           energies of surface-bound species.
+to the contact point, assuming Lennard-Jones potentials for all              The treatments applied to desorption and diffusion processes
+interactions between the accreting particle and the grain/ice             are described in more detail below.
+particles (see Section 2.3.2).
+   If the trajectory of the incoming particle does not intersect                              2.4.1. Thermal Desorption
+with any atoms/molecules on the grain or surrounding ice                     When an atom has just accreted onto the grain surface, it
+mantle, then the accretion was unsuccessful. In such a case, the          initially resides in a potential well whose position and binding
+clock is nevertheless advanced and the MC selection process               energy are calculated at the time of accretion. (It should be
+continues as usual. The entry of a particle into the bounding             noted that the position assigned to each particle represents only
+sphere is still a valid process, even if no accretion ultimately          its mean position; in reality, all particles would be vibrating in
+results. The choice of radius of the bounding sphere could be             their potential wells). In the model, a particle is considered to
+made arbitrarily large (producing a very low accretion efficiency         be bound to a surface if it is bonded to three or more other
+for particles entering the bounding sphere), with no loss of              atoms/molecules—these could be atoms of the dust grain itself
+accuracy to the model results. The purpose of the adoption                or other particles that are themselves bound to the grain surface.
+of the smallest bounding sphere possible is simply to avoid               Two particles, A and B, are considered to be bonded to each
+unnecessary and time-consuming calculations.                              other if their center-to-center separation, sAB , is approximately
+   In the results presented, only atomic H and O are allowed to           equal to σ = 3.2 Å (specifically, in the range 0.9σ < sAB <
+accrete from the gas phase, with an assumed sticking coefficient          1.1σ ; closer bonding is explicitly prohibited in the model, in
+of unity. Fractional abundances of 2 × 10−4 are adopted for each          consideration of van der Waals repulsion).
+species. The overall gas density is varied in the models, but the            For each individual atom/molecule, the binding energy (i.e.,
+fractional abundances are assumed to remain constant over time            the energy required to desorb/evaporate into the gas phase),
+and no gas-phase chemistry is treated in the current model. Each          Edes , is equal to the sum of the interactions, , with the other
+of these restrictions may be lifted in future work.                       particles to which it is bound (note that Equation (5), below, is
+                                                                          not used for these calculations). This value is used to evaluate
+                  2.4. Grain-surface Processes
+                                                                          the evaporation rate given by Equation (4) and in the calculation
+   MC treatments of gas-phase chemistry need consider only the            of νj , following Hasegawa et al. (1992). Any particles that are
+evolution of, and rates associated with, the total population of          spatially “boxed-in,” under the hard-sphere approximation, are
+each gas-phase chemical species. However, a microscopically               not allowed to evaporate or diffuse. Thus, molecules within bulk
+exact treatment of ice structure requires the positions and               ice mantles are fixed in place unless the outer-surface molecules
+behavior of individual grain-surface atoms and molecules to               are removed.
+be simulated explicitly.                                                     Interaction potentials are defined for the pairing of every
+   In this model, rates for diffusion and desorption are calculated       type of chemical species in the model, as shown in Table 1.
+for each individual grain-surface atom or molecule. Diffusion             Potentials between any chemical species and a particle in the
+and desorption are treated as thermal processes, with individual          dust grain itself are chosen to reproduce approximately the
+rates of the form:                                                        binding energies used in previous, rate-based gas-grain chemical
+                                                                          models, under the assumption that binding to the bare grain
+                    R(j ) = νj exp(−Ej /T ),                   (4)        involves bonding with four dust grain atoms. For example,
+                                                                          the binding energy of atomic hydrogen assumed by Garrod
+where j is a specific atom or molecule, νj is the characteristic          & Herbst (2006) of 450 K may be compared with a value in
+vibrational frequency of the species in question, T is the dust           this model of 400 K, which would be obtained for bonding to
+temperature, and Ej is either the binding energy or diffusion             a flat face of the dust grain used in the model (see Figures 1
+barrier, depending on which process is being considered. In this          and 2). Bonding to only three grain atoms, or to as many as five,
+paper, the terms “thermal desorption” and “evaporation” are               is possible in some positions on the bare grain surface, which
+considered synonymous.                                                    would produce a binding energy of 300 K or 500 K, respectively.
+  In practice, the MC procedure initially selects a particle to           For atomic oxygen, the 200 K interaction potential with a dust
+undergo a thermal process, using the rate of the fastest thermally        grain atom adopted in this model reproduces the commonly
+activated process allowed for each surface particle in order to           used binding energy of 800 K (Tielens & Allamandola 1987),
+make the selection (although these rates also compete with                for most positions on the grain.
+
+                                                                      4
+The Astrophysical Journal, 778:158 (14pp), 2013 December 1                                                                                                      Garrod
+
+                          (a)                                      (b)                                     (c)
+
+
+
+
+Figure 2. (a) The four possible diffusion pathways for an H atom bound to a flat face of the grain; (b) after the diffusion event, the H atom remains bound to two of the
+original binding partners (the saddle-point pair, highlighted), as well as to two new ones; (c) for this surface arrangement, rotation around the axis joining a diagonal
+pair (highlighted) is forbidden, because the diffusion path is obstructed in each direction by another binding partner.
+(A color version of this figure is available in the online journal.)
+
+
+   Interaction potentials between particles that are not a part                         saddle point would pass. In other words, diffusion requires the
+of the grain itself are nevertheless guided by the grain-binding                        breaking of two of the four bonds, while the other two remain
+values. In general, the interaction potential of a pairing A–B                          intact, even after the hop is finished (Figure 2). In a different
+is assigned the lower of the values for A–gr and B–gr (where                            case where, for example, the atom were bound to only three
+“gr” represents a dust grain atom). An exception is permitted for                       binding partners, only one bond would need to be broken.
+species expected to demonstrate strong hydrogen-bonding prop-                           This approach is consistent with typical values of the ratio of
+erties. Thus, the interaction potentials involving H2 O, H2 O2 , and                    diffusion barriers to binding energies, estimates of which can
+OH (when bound to one of those two molecules) are augmented                             range from ∼0.3 to 0.8 in current models (see, e.g., Garrod
+by several hundred Kelvin. For H2 O–H2 O and H2 O2 –H2 O2                               & Pauly 2011). Such values may be achieved through surface
+bonding, the A–gr values are doubled. This produces a four-                             binding to different numbers of binding partners; the minimum
+partner binding energy for water of 4000 K, although in practice                        of three partners (of equal interaction potential) would produce
+the model may yield water ice that is sufficiently amorphous to                         a value Ediff : Edes = 1/3, while values closer to unity may be
+produce many surface water molecules that are bound to five or                          attained for binding to highly irregular (rough) surfaces.
+six other waters. The generic value adopted by Garrod & Herbst                             The calculated diffusion barriers are stored and used to
+(2006) was 5700 K.                                                                      determine the selection of a particle and a thermal process as
+   The binding treatment assumed throughout the model may                               described in Sections 2 and 2.3. If diffusion is selected, the
+be characterized as a “hard-sphere, nearest-neighbor” approach.                         next step is to determine the final position of the particle after
+The interaction potentials assumed in the model are isotropic;                          diffusion through the selected saddle point.
+polar molecules may in reality exhibit more directionality, but                            In order to determine this position, the diffusion process is
+such considerations are currently beyond the scope of this                              treated as a rotation around the saddle-point pair (with which the
+model.                                                                                  bonds remain intact following diffusion). The particle is rotated
+                                                                                        at a fixed radius around the axis joining the saddle-point pair,
+                                2.4.2. Diffusion                                        until it is close enough to be considered “bonded” to the atoms
+                                                                                        on the other side of the saddle point.
+   Because the model uses an “off-lattice” approach, the posi-
+                                                                                           At this stage, the position of the particle is optimized
+tions of the adjacent potential wells into which a particle could
+                                                                                        iteratively to find the deepest part of the combined interaction
+diffuse are not initially specified and must be calculated—as
+                                                                                        potentials of the particles to which it is now bound. Each of
+needed—from the current physical state of the system, as de-
+                                                                                        these interaction potentials is treated as a Lennard-Jones 6–12
+fined by the positions of all nearby particles. The method set out
+                                                                                        potential:
+for this model allows the energy barrier for each possible diffu-                                                   
+                                                                                                                      σ 12        σ 6 
+sion pathway of a given surface particle to be calculated at the
+                                                                                                          VLJ =            −2            ,            (5)
+same time as the total binding energy, prior to any calculation                                                       s            s
+of a final post-diffusion position associated with it. The putative
+final position resulting from a thermal hop need therefore only                         where s is the current center-to-center separation,  is the
+be calculated if that particular hop has actually been selected as                      depth of the potential, and σ is the separation at which
+the next process.                                                                       the potential minimum is reached, which is set to 3.2 Å
+   To determine diffusion barriers, the model requires informa-                         for the present model. (This expression is used wherever
+tion about the possible pathways that a diffusing particle may                          distance-dependent, pair-wise potentials are required in the
+take from the current binding site to another. For the illustra-                        model; for example, the binding positions of newly accreted
+tive case of an H atom bound to a flat face of the grain (see                           particles are also calculated iteratively using this expression.)
+Figure 2), the atom is bound to four surface-binding partners.                          The derivatives of the potentials are used to calculate the net
+The atom may also be seen to have four possible diffusion                               force vector resulting from the combined field at the current
+pathways, corresponding to diffusion along the surface between                          position. The position of the particle is advanced incrementally
+pairs of binding partners. While in theory there are an infinite                        according to the force vector, to yield the position of the potential
+number of paths that a diffusing atom may take, these four                              minimum to a tolerance of 0.005 Å.
+constitute those that pass through a saddle point in the surface                           After the position is optimized in this way, the new binding
+potential: they are, by far, the most probable paths. For each                          energy is, again, taken simply as the sum of the strengths of
+saddle-point pair, a diffusion barrier is defined to be equal to the                    the interaction potentials, , with all the species to which the
+total binding energy, minus the interaction potentials of the dif-                      particle is bound (i.e., 0.9σ < s < 1.1σ ); new diffusion barriers
+fusing particle with each of the pair of atoms through which the                        for all viable saddle-point pairs are also calculated at this time.
+
+                                                                                   5
+The Astrophysical Journal, 778:158 (14pp), 2013 December 1                                                                               Garrod
+
+   The viability of saddle-point pairs is defined in the model as                                           Table 2
+those pairs for which a rotation would be unhindered by other                                          Surface Reactions
+particles to which the diffusing species is already bound. For                             #                            Reaction
+example, in the case shown in Figure 2, while there are four                               1                         H + H → H2
+pairs that would allow rotation (and thus diffusion), a pairing                            2                         O + O → O2
+of diagonally arranged particles from this group (Figure 2(c)) is                          3                         H + O → OH
+disallowed, because rotation/diffusion around the axis between                             4                        H + OH → H2 O
+the diagonal particles would be obstructed in either direction by                          5                       OH + OH → H2 O2
+another binding partner.
+   All rotation pairings of particles to which the species in                              Note. All reactions are presumed to proceed
+question is bound (i.e., N (N − 1)/2 pairings, for N bonds) are                            without an activation barrier.
+initially allowed. Each pairing is then assessed according to the
+following test: a plane is defined by the initial positions of the          sive) and “Eley-Rideal” (prompt) surface-reaction mechanisms
+diffusing particle and each of the particles of the rotation pairing.       are treated automatically in this model.
+If the other particles to which the surface species is bound are               The current network includes the species H, O, H2 , O2 , OH,
+either all above or all below the plane, then diffusion is allowed          H2 O, and H2 O2 , commonly referred to as the “water system.”
+(in a direction away from those particles). Otherwise, diffusion            No activation energy barrier-mediated reactions are currently
+is disallowed, as a collision would result (as for the diagonal             considered in the network; see Table 2.
+pairing shown in Figure 2(c)). Typically, only pairings between
+adjacent (although not necessarily bonded) particles are allowed                                    2.5. Other Processes
+by this test, although irregular surface morphologies may allow
+other cases to be permitted.                                                   Many models include a number of other grain-surface pro-
+   In this way, the possible diffusion paths on an arbitrary                cesses not included here, such as photo desorption and photo
+surface may be determined. Species for which all rotation pairs             dissociation. The latter is often suggested to be an important
+are forbidden are considered “boxed in” and are thence also                 mechanism for the formation of complex organic molecules in
+prohibited from desorption, until such time as this condition               the interstellar medium (e.g., Garrod & Herbst 2006). All such
+changes due to diffusion or evaporation of other particles.                 processes are expected to be included in future versions of the
+   It should be noted that, following accretion, desorption, or             model, but are omitted here so that the basic approach may be
+diffusion, the diffusion and desorption properties of all affected          tested.
+species—such as binding partners both prior to and following                   The inclusion in the model of photo induced desorption based
+a hop—are re-calculated and the rates and diffusion viabilities             on estimated or measured rates (Öberg et al. 2009) would be
+are re-assessed.                                                            technically trivial. Photo dissociation would be somewhat more
+   The rotation itself should not be considered an accurate                 complex, as it would require the positioning of two surface
+description of the motion of the particle, but rather a convenient          products that originated from a single molecule.
+method for finding the potential minimum to which the particle                 Consideration of the formation of complex organic molecules
+hops, via a potential saddle point. Actual diffusion paths for              using the new model is anticipated, but will depend on the
+arbitrary binding structures would require intensive molecular              adoption of a significantly larger reaction network that includes
+dynamics or quantum chemical calculations.                                  CO and its related products. Furthermore, only surface processes
+   In the case given in the example (Figure 2), the diffusion               are considered in the current model; photo processing of the
+barrier associated with each of the four possible hops is the               sub-surface ice mantle material would involve a considerable
+same. However, if the particle were bound to different chemical             increase in technical complexity.
+species, differences in the magnitudes of the interaction poten-
+tials would lead to differences in the probabilities of diffusion                                       3. RESULTS
+along each path. On an irregular surface, the particle could be                Figure 1 shows a simulation of grain-surface chemistry using
+bound to three or more other particles; the number of binding               the method described above. The simulation uses a gas density
+partners as well as their chemical species is therefore important           of nH = 2 × 105 cm−3 and dust and gas temperatures of 10 K.
+to the energy barrier to diffusion (i.e., the energy required to            The images show accurately the positions of each simulated
+break all but two of the bonds).                                            particle; however, the size and appearance of each particle in
+   The model is also optimized such that previous hops of the               the image is chosen purely for ease of visual identification. As
+currently active particle are stored in memory, so long as no               described above, every atom and molecule in the present model
+other particles diffuse, desorb, or accrete in the meantime.                is treated as a uniform sphere of radius 1.6 Å; no inference
+This decreases run times by several orders of magnitude; the                as to the polar orientation of molecules should be drawn. The
+calculations are often dominated by the diffusion of a single               images are constructed using the free-ware ray-tracing software
+weakly bound atom (until it finds a stronger binding site).                 POV-ray.1
+                                                                               Panel (b) shows an instance wherein two oxygen atoms and
+                           2.4.3. Reaction                                  one hydrogen atom have been accreted from the gas phase. All
+                                                                            are free to diffuse, but the hydrogen atom is significantly more
+   In the case where either a diffusion or accretion event leads            mobile than the oxygen atoms. Following several thermal hops,
+to a particle being bonded to a species with which it is allowed            the hydrogen atom meets one of the oxygen atoms, with which
+to react, a reaction is assumed to occur immediately. The re-               it reacts to form OH. The further accretion of an oxygen and a
+action product inherits the position of the stationary reactant,            hydrogen atom from the gas phase results in the formation of
+but the other physical characteristics of the new particle are re-
+                                                                            1
+calculated. Both the so-called “Langmuir-Hinshelwood” (diffu-                   www.povray.org
+
+                                                                        6
+The Astrophysical Journal, 778:158 (14pp), 2013 December 1                                                                                                 Garrod
+
+                          (a)                                    (b)                                    (c)
+
+
+
+
+Figure 3. Gradual build-up of an ice mantle on the grain surface, for a simulation with gas density nH = 2 × 105 cm−3 . The “hole” in the ice structure is caused by
+the comparatively weak surface potential of the underlying grain surface in that region, resulting from its geometry.
+(An animation and a color version of this figure are available in the online version of the journal, showing the formation of one water molecule per frame.)
+
+
+
+O2 and H2 O. An animation of this sequence is available in the                       allow bonding to only three dust grain atoms, rather than the
+online version of the journal.                                                       typical four. Moderately mobile species that are momentarily
+   Figure 3 shows another simulation with a gas density of                           bound in these weak sites rapidly diffuse out again. Thus, the
+nH = 2 × 105 cm−3 , extended for a much longer period;                               geometry of the dust grain alone may be seen to influence the
+1000 water molecules are formed over 350 yr. (An identical                           consequent ice-mantle structure. There exist eight such regions
+simulation is shown in Figures 4(d) and 5(d), extended to                            on the grain used in these models, where similar behavior is
+200,000 water molecules or 8,471 yr.)                                                found. In this particular model, these holes eventually close
+   The resultant ice mantle is composed primarily of water                           over, as molecules build up at the edges of the holes, presenting
+molecules, as expected. Some molecular oxygen (O2 ) and                              positions of stronger binding within. Under other conditions,
+molecular hydrogen (H2 ) are also present; panel (b) shows                           such holes may progress to form pores within the ice structure
+an H2 molecule a little below the center of the image. To                            (see Section 3.1.1).
+the left of this may be seen both an O2 molecule and a hy-
+drogen peroxide molecule (H2 O2 ). H2 and H2 O are in fact                                               3.1. Density-dependent Models
+formed in approximately equal quantities, but the molecular
+                                                                                        In order to investigate the formation of structure in the ices,
+hydrogen evaporates rapidly unless trapped in a strong bind-
+                                                                                     simulations have been run to produce ice mantles several times
+ing site, typically one with >4 binding partners. Panel (c)
+                                                                                     thicker than the diameter of the underlying grain. Four sets of
+shows that the H2 indicated in panel (b) has left that binding
+                                                                                     models have been produced, corresponding to gas densities in
+site.
+                                                                                     the range 2 × 104 –2 × 107 cm−3 . For each density, the model
+   In rate equation-based models, the formation of any signifi-
+                                                                                     has been run three times, adopting a different initial random
+cant quantity of H2 O2 by the direct addition of two OH radicals
+                                                                                     number seed. This is done to demonstrate that the behavior of
+at low temperature would be unlikely, due to the low diffu-
+                                                                                     the models is a general feature and not dependent on the specific
+sion rate of OH. Such methods treat only the direct diffusion
+                                                                                     random numbers used in each run. All the simulations are run
+of each stated reactant. However, because the model presented
+                                                                                     until 200,000 water molecules have been formed on the grain.
+here considers the explicit positions of all particles at all times,
+                                                                                     As before, dust and gas temperatures are held at 10 K and the
+H2 O2 may instead be formed by the diffusion of an O atom to
+                                                                                     gas-phase fractional abundances of H and O atoms are fixed
+a position that is in contact with an OH radical, followed by
+                                                                                     at 2 × 10−4 .
+the surface diffusion of an H atom onto the oxygen atom. This
+                                                                                        In addition, a single model has been run in which water
+results in an immediate two-stage reaction: H + O + OH → OH
+                                                                                     molecules are accreted directly from the gas phase, with no
++ OH → H2 O2 . The occurrence of this process is dependent
+                                                                                     accretion of H and O atoms. An arbitrary gas density of 2 × 107
+only on the relatively fast diffusion of hydrogen and oxygen and
+                                                                                     cm−3 is used; however, for the consideration of ice structure,
+not OH.
+                                                                                     the precise rate of accretion is unimportant, due to the lack
+   Such effects, which are essentially three-body surface reac-
+                                                                                     of surface chemistry and the negligible rate of water diffusion
+tions, are not generally taken into account in rate-based models.
+                                                                                     caused by the low temperature.
+However, a similar process—for the surface reaction of H + O +
+CO—was considered by Garrod & Pauly (2011), who found this                                                    3.1.1. Structure and Porosity
+mechanism to be the primary formation route for CO2 ice at low
+temperatures, due to the immobility of CO and OH. Because the                           Figure 4 shows the final state of each density model (run
+new model explicitly takes into account physical positions and                       1 is shown in each case), including pure accretion (panel a).
+structure, all such multi-stage processes are included by default.                   Hydrogen molecules (H2 ) are highlighted in blue to aid the eye.
+   The formation of the ice mantle shown in Figure 3 is not                             A number of features are immediately apparent; first, the
+uniform; panels (b) and (c) in particular show the formation                         large- and small-scale structure of the ice is strongly dependent
+of a “hole” in the ice, corresponding to a region on the grain                       on the gas density. The most irregular structure results from the
+whose geometry results in weaker surface potential minima.                           higher-density simulations, culminating in the accretion-only
+In the center of the hole shown in panel (c) is a single dust                        model—in this case, water molecules remain wherever they
+grain atom, around which six other dust grain atoms reside.                          land as the result of accretion. In the simulations with active
+This arrangement produces six contiguous potential minima that                       chemistry, higher densities result in more rapid hydrogenation
+
+                                                                                 7
+The Astrophysical Journal, 778:158 (14pp), 2013 December 1                                                                                                       Garrod
+
+
+                           (a)                                                          (b)
+
+
+
+
+                           (c)                                                          (d)
+
+
+
+
+                                                          (e)
+
+
+
+
+Figure 4. Simulated dust grain ice mantles formed at various gas densities, with each containing 200,000 water molecules, as well as other species; molecular
+hydrogen (H2 ) is highlighted in blue to aid the eye. (a) Mantle formed through direct accretion of H2 O, with no surface chemistry and arbitrary gas density; (b) mantle
+formed through accretion and surface chemistry of H and O atoms, with a gas density of nH = 2 × 107 cm−3 ; (c) nH = 2 × 106 cm−3 ; (d) nH = 2 × 105 cm−3 ;
+(e) nH = 2 × 104 cm−3 .
+(Animations of panels (a), (b), and (e) and a color version of this figure are available in the online version of the journal, showing the addition of 200 water molecules
+per frame.)
+
+
+
+of surface oxygen atoms, before they have the opportunity to                             irregularities, or “bulges,” is amplified by their protrusion into
+find alternative, stronger binding sites.                                                the accretion field, picking up more material from a greater solid
+   The higher-density ice mantles exhibit a highly porous or                             angle, while blocking out those trajectories for other regions
+“creviced” structure. Panels (b) and (c) in particular show a                            of the grain/ice surface. Such effects are still prevalent in
+“cauliflower-like” structure, wherein the crevices act to isolate                        the active-chemistry models—panel (c) shows an ice mantle
+large-scale nodules of ice. In the lower density simulations, the                        whose underlying dust grain is centered in the image; a large
+nodules become broader and the crevices become less deep. The                            protrusion may be seen on the right. While a moderate degree
+lowest density model indeed shows a fairly smooth ice structure                          of surface diffusion may act to close over the small-scale pores
+with no deep crevices or voids.                                                          or crevices in the ice, oxygen atoms are required to diffuse a
+   In the accretion-only simulation, the ice appears irregular on                        significant distance over the ice surface to counteract the large-
+all scales. The small-scale porous structure is largely the result                       scale irregularities. Consequently, while smooth on the small
+of the lack of surface diffusion, such that new species are unable                       scale, the lowest density simulation (panel e) nevertheless shows
+to move even a short distance into the stronger binding sites that                       an overall irregular shape.
+are provided by areas of extreme small-scale curvature of the ice                           Figure 5 shows cross sections of the same final ice mantles.
+surface. However, the large-scale irregularity of the ice is caused                      Each cross section passes through the dust grain center at an
+by the combination of fully randomized trajectories with a three-                        arbitrary angle, showing molecules that sit within a “slice” 3σ
+dimensional grain; the growth of randomly produced surface                               deep—this allows space for up to two molecules along a line
+
+                                                                                    8
+The Astrophysical Journal, 778:158 (14pp), 2013 December 1                                                                                                        Garrod
+
+
+                             (a)                                                          (b)
+
+
+
+
+                             (c)                                                          (d)
+
+
+
+
+                                                            (e)
+
+
+
+
+Figure 5. Cross sections of the simulated dust grain ice mantles shown in Figure 4. Each cross section is 3 Å deep and passes through the center of the grain
+at an arbitrary angle; molecular hydrogen (H2 ) is highlighted in blue to aid the eye. (a) Mantle formed through direct accretion of H2 O, with no surface
+chemistry and arbitrary gas density; (b) mantle formed through accretion and surface chemistry of H and O atoms, with a gas density of nH = 2 × 107 cm−3 ;
+(c) nH = 2 × 106 cm−3 ; (d) nH = 2 × 105 cm−3 ; (e) nH = 2 × 104 cm−3 .
+(Animations of panels (a), (b), and (e) and a color version of this figure are available in the online version of the journal, showing each cross section through 360 deg.)
+
+of sight. Animations of panels (a), (b), and (e) are available in                        indeed fills in crevices between larger structures. The veins of H2
+the online version of the journal, showing cross sections over                           are typically no more than around five molecules across (com-
+360 deg.                                                                                 mensurate microporous structure), while many of the unfilled
+   The detail of the porosity within the ice mantles is clearly                          pores are significantly larger.
+visible in Figure 5. Panel (a) shows significant and fairly                                 Following its formation on the grains, an H2 molecule may
+uniform porosity, with pores or crevices that pass deep within                           diffuse around the surface. If it finds a weak binding site,
+the mantle almost down to the dust grain itself. The highest                             it may evaporate entirely, but if it finds a strong binding
+density simulation with active chemistry is not as extreme, but                          site—such as may be found in a pore, where multiple binding
+also shows very deep pores/crevices in places and exhibits some                          potentials converge—then it may remain bound in place. The
+closed pores. The degree of porosity falls away at lower gas                             addition of further hydrogen molecules could then contain it
+densities, until, for nH = 2 × 104 cm−3 , there are essentially no                       and allow a pore to fill up with hydrogen. The presence of
+open pores and the ice is extremely compact.                                             larger, unfilled pores in the higher-density simulations suggests
+   One of the most striking features of Figure 5 is the arrange-                         that these pores have an insufficient degree of inward curvature
+ment of hydrogen molecules (H2 ). Shown in blue in Figures 4                             to produce binding potentials large enough to retain H2 for
+and 5 for ease of identification, H2 is almost completely segre-                         long enough before the deposition of new material can lock it
+gated from the water molecules, especially in the higher-density                         into place.
+simulations. Furthermore, the H2 molecules are arranged in                                  Figure 6 shows a bar chart of the number of surface bonds
+“veins” that are similar in appearance to the empty porous struc-                        of each molecule (of any species) within the ice mantle,
+tures. As may be seen three-dimensionally in Figure 4, the H2                            for each of the simulations shown in Figures 4 and 5. The
+
+                                                                                    9
+The Astrophysical Journal, 778:158 (14pp), 2013 December 1                                                                                                Garrod
+
+
+
+
+Figure 6. Percentage of all molecules in each model, binned by the number            Figure 7. Number of H2 molecules to which each H2 molecule is bound,
+of binding partners, i.e., nearest neighbors. A single random-seed run is            expressed as a percentage fraction of the number of bonds per molecule,
+shown in each case. Direct accretion of water molecules (black bars) shows           averaged over all H2 molecules. Higher-density models show somewhat stronger
+a qualititatively different binding distribution from models in which the ice        clustering of H2 molecules, but the amount of H2 –H2 bonding for all models is
+mantle is formed by active surface chemistry (all other colors).                     above the statistical expectation.
+(A color version of this figure is available in the online journal.)
+                                                                                     corresponds to the time at which 200,000 water molecules have
+accretion-only model shows a very different distribution                             been formed; the precise value varies according to the gas den-
+from the active-chemistry models. Approximately 35% of all                           sity and, to some degree, according to random variation between
+molecules in this simulation experience only 3–5 bonds, mak-                         runs at the same density. For O2 and H2 O2 , which have generally
+ing them (typically) surface molecules. Conversely, only around                      low abundances, there is some random fluctuation apparent at
+6% of molecules in even the highest density active-chemistry                         early times and there are small systematic differences between
+simulation are so weakly bound and the number of species with                        runs of the same density. However, as a proportion of the total
+only three bonds is negligible. However, this does not imply                         quantities, these variations fall away as the ice mantles grow.
+that potential minima that would allow only three bonds do not                          Table 3 shows the final values for each model run, as well as
+exist—only that they are unoccupied. Pores, and the associated                       the total amount of H2 formed, much of which evaporates back
+H2 veins, may begin to form in such positions, with ice structure                    into the gas phase. H2 O2 shows the largest variation between
+building up around them.                                                             same-density runs, of around 7%–8%, but variations for the
+   The porosity visible in Figures 4 and 5 is reflected in the                       other species are typically 1%–2%. The elevated value for H2 O2
+bonding distributions of Figure 6, with the most compact ice                         may be due to its more intricate formation mechanism in this
+(produced by the lowest density model) showing the greatest                          model (see Section 3). For reference, Table 3 also indicates
+bias toward 10–12 bonds, which are necessarily bulk ice                              the end times of the models, tf , and the greatest radial distance
+molecules. Such distributions may therefore be useful as a                           of any ice-mantle particle from the centroid of the grain, rmax ,
+measure of porosity in these simulations.                                            achieved by the end of each run.
+   Figure 7 shows the fraction of bonds shared with an H2                               Abundances of species other than H2 O are seen to be
+molecule, averaged over all H2 molecules. The highest density                        somewhat lower for the lower density models, including H2 .
+model shows the greatest degree of clustering of H2 molecules.                       However, the total amount of H2 formed (see Table 3) is much
+Based on a purely statistical comparison of abundances, the                          less affected than the quantity that is stored on the grain at
+expected value would be around 13%–14% for this density                              each gas density. Accreted atomic hydrogen is typically able to
+(based on values in Table 3). For the lowest density model, the                      remain on the grain for long enough for another reactive species
+statistical expectation would be ∼8%. In each case, the actual                       to accrete and react with it, for all density models. In the case
+fractional bonding of H2 to H2 is close to 3 times higher than                       where the product is H2 , it is more likely to evaporate for the
+the statistical expectation. It should also be borne in mind that                    lower density models, which have a more regular surface that
+the binding potentials used for H2 (Table 2) are the same for                        provides fewer strong-binding positions or pores. In each of the
+all binding partners. The H2 clustering is thus the result of the                    simulations, the amount of H2 formed is only slightly larger
+structural arrangement of the ice mantle to produce pores or                         than the total amount of water formed.
+concentrations of strong binding sites in which H2 molecules
+may become trapped, rather than a preference for H2 molecules                                         3.2. Computational Considerations
+to bind to each other, per se.                                                          The running of the new model over various density conditions
+                             3.1.2. Chemistry                                        allows an assessment of the computational efficiency to be made.
+                                                                                     Each simulation was run with an Intel Xeon X5482 cpu, using a
+   Figure 8 shows time-dependent, grain-surface chemical abun-                       single thread.
+dances for each of the stable molecules included in the model,                          The run time for all of the three higher density simulations
+for all four gas density values. Results for all three runs at each                  (2 × 105 , 2 × 106 , and 2 × 107 cm−3 ) is approximately 90–95 hr,
+density are plotted in the same panel. The end time of each model                    depending on which random number seed run is considered.
+
+                                                                                10
+The Astrophysical Journal, 778:158 (14pp), 2013 December 1                                                                                             Garrod
+
+
+                                  (a)                                                   (b)
+
+
+
+
+                                  (c)                                                   (d)
+
+
+
+
+Figure 8. Time-dependent abundances of stable species on the dust grain. Each panel corresponds to a different gas density, showing results from three identical
+models using different random-number seeds.
+
+
+                                                                              Table 3
+                           Final Time, Maximum Radius, and Final Number of Grain-surface Particles, by Species, Bound to the Grain
+                                         (and, in the Case of H2 , the Total Formed on the Grain), for Each Model Run
+
+              nH            Run             tf            rmax        H        O       OH         O2         H2 O2          H2              H2
+              (cm−3 )                      (yr)           (Å)                                                            (on grain)       (total)
+              2 × 104         1         7.047 × 104      147.1        3        1         3       1,238        240          18,284        207,313
+                              2         6.916 × 104      152.6        6        3         3       1,241        261          18,399        206,096
+                              3         6.994 × 104      149.1        1        4         0       1,260        257          18,407        208,248
+              2 × 105         1         8.471 × 103      153.9        6        7         8       1,599        304          23,011        209,973
+                              2         8.214 × 103      148.3        9        4         5       1,547        301          22,998        206,612
+                              3         8.175 × 103      160.0        7        6         8       1,523        325          23,494        208,044
+              2 × 106         1         8.216 × 102      164.9       37       30       19        3,073        620          28,872        217,227
+                              2         8.292 × 102      176.0       27       23       19        2,974        618          29,216        217,463
+                              3         8.298 × 102      178.3       27       20       18        3,031        596          29,620        216,183
+              2 × 107         1         6.687 × 101      191.9       72       42       52        5,308       1,321         32,824        225,258
+                              2         6.695 × 101      177.3       60       53       45        5,385       1,233         31,484        228,142
+                              3         6.978 × 101      183.6       81       42       42        5,381       1,281         33,319        227,244
+
+              Note. All models were stopped after the formation of 200,000 water molecules.
+
+
+Only the lowest density simulations show an apparent density                       probability of another particle being accreted onto the grain and
+dependence, taking ∼180 hr to run.                                                 subsequently reacting with the first particle is smaller (due to
+   The majority of cpu time is used up on the calculation                          lower gas density). This results in a longer sequence of diffusion
+of diffusion pathways and on the assignment of position and                        before a reaction occurs.
+pairing information associated with each surface hop. Because                         It is to be expected that the use of larger grains would
+the model keeps diffusion paths in memory, the most intensive                      ameliorate this effect, as the current model dust grain is
+calculations are typically done only once per particle, providing                  extremely small, providing low overall rates of accretion.
+the positions of surface potential minima for an individual,                       Conversely, higher temperatures would most likely make it
+mobile particle for large numbers of subsequent, identical                         worse, due to the resulting faster diffusion, although desorption
+hops, prior to reaction, desorption, or trapping in a strong                       rates would also increase.
+binding site.                                                                         The inclusion of a broader network of surface species is
+   It appears that the larger drain on cpu time in the low-density                 expected to make the surface more heterogeneous, such that
+case is caused by the relative smoothness of the ice surface.                      the smoothness of the surface potential would be reduced,
+In this case, a diffusing particle (typically atomic hydrogen)                     minimizing the possibility that surface species may spend long
+on the grain has a smaller probability of becoming trapped                         periods of cpu time without being trapped in a strong binding
+in a strong binding site (thus ceasing its diffusion), while the                   site.
+
+                                                                              11
+The Astrophysical Journal, 778:158 (14pp), 2013 December 1                                                                             Garrod
+
+                        4. DISCUSSION                                       and therefore a shorter time period before surface oxygen atoms
+                                                                            could find alternative binding sites. It is therefore likely that a
+                           4.1. Porosity                                    cloud with large quantities of H not yet converted to H2 should
+                                                                            produce more porous dust grain ices. It is also probable that,
+   This model allows porous structures within the ice mantle to
+                                                                            other model quantities being equal, the smallest of these pores
+form naturally, as the result of chemical and physical conditions.
+                                                                            would rapidly fill up.
+However, the consideration of porosity in simulations of inter-
+                                                                                The consideration here of a model that involves the direct
+stellar dust grain chemistry is not new; Perets & Biham (2006)
+                                                                            accretion of water onto the grain allows a basic comparison with
+used a rate-based model to study the effects of porosity within
+                                                                            laboratory ASW ices, which are also formed by the deposition
+the dust grain structure itself. The models indicated that poros-
+                                                                            of water molecules directly onto a cold surface. It is well known
+ity could increase the efficiency of H2 formation over a wider
+                                                                            that the angle of deposition has a strong influence on the degree
+range of temperatures than would otherwise be possible. Taquet
+                                                                            of porosity in the ice (e.g., Kimmel et al. 2001; Raut et al.
+et al. (2012) extended the treatment of Perets & Biham (2006)
+                                                                            2007). The present model does not investigate the effect of
+to a full gas-grain chemical model that included the formation
+                                                                            deposition angle directly, but uses a completely randomized
+of a porous ice mantle, using pre-defined values for the number
+                                                                            field of accreting particles. The result is an extremely porous
+and sizes of pores. They found only moderate increases in the
+                                                                            ice, which is qualitatively different from the forms produced
+production of certain key ice-mantle species.
+                                                                            by active grain-surface chemistry, because of the minimal
+   Cuppen & Herbst (2007) used an MC technique to treat the
+                                                                            diffusion of the water molecules following accretion. In the
+formation of ice on a surface with periodic boundary conditions,
+                                                                            active-chemistry models, the slow formation of the ice from its
+using a fixed lattice for the positions of particles on the grain or
+                                                                            constituent atoms allows voids and strong binding sites to be
+within the ice mantle. Depending on the physical conditions, ice
+                                                                            filled more effectively, so that the lowest density simulations
+structures of varying compactness and porosity were produced,
+                                                                            show an absence of pores and a relatively small quantity of H2
+including some with tower-like structures of apparently single-
+                                                                            veins as compared with higher gas-density (i.e., faster-accretion)
+molecule thickness. The models that show the most extreme
+                                                                            models.
+porosity, however, were obtained assuming temperatures rather
+                                                                                It therefore seems appropriate to suggest that interstellar ice
+higher than the 10 K used here.
+                                                                            analogs formed in the laboratory may be significantly more
+   In the present model, only a limited reaction set is consid-
+                                                                            porous than actual interstellar ices. This would imply that
+ered, which does not include any activation barrier-mediated
+                                                                            effects observed in laboratory ices, relating to the absorption
+reactions. Nevertheless, the basic reactions that allow the for-
+                                                                            of other molecules into pores and their subsequent release
+mation of the most important species, such as H2 and H2 O,
+                                                                            at higher temperatures (e.g., Collings et al. 2004), may be
+are indeed present. The use of an off-lattice approach in this
+                                                                            of less importance in interstellar ice mantles. However, the
+model requires that the binding of atoms or molecules to the
+                                                                            present model does not include any mechanism for super-
+surface involve at least three other binding partners. Thus, the
+                                                                            thermal surface diffusion of the accreted particle or indeed
+“sky-scraper” structures produced by the models of Cuppen &
+                                                                            of newly formed surface molecules. The acceleration of the
+Herbst are not found here, both because binding to a single part-
+                                                                            accreting particle into a surface potential well, or the release
+ner cannot occur and because the direction of the binding is not
+                                                                            of chemical energy from the surface formation of a molecule,
+pre-determined, but depends on the arrangement of the binding
+                                                                            could provide sufficient energy for diffusion. This could allow
+partners.
+                                                                            an otherwise immobile particle to find a nearby binding site
+   Perhaps most importantly, the off-lattice approach of the
+                                                                            with stronger binding properties. However, in view of the
+present model allows the effects of the curvature of the surface
+                                                                            experimental evidence for significant porosities in laboratory
+to be automatically taken into account. Inward curvature, such
+                                                                            ASW ice (e.g., Westley et al. 1998 and references therein), the
+as may be found within the pores, produces stronger binding
+                                                                            importance of this effect may be small.
+conditions resulting from the ability to bind with a greater
+number of partners; likewise, the outward curvature found on                                  4.2. Chemistry and Kinetics
+the bare grain and on the “nodules” or “bulges” that form on the
+ice, tends to minimize the number of binding partners. These                   As shown in Table 3, for decreasing density the H2 :H2 O
+curvature effects drive mobile particles into the pores as the              production ratio approaches 1:1. This may be explained through
+pores are forming, so that they become filled with H2 , producing           a simple analysis: taking the 1:1 gas-phase abundance ratio
+veins. Larger pores—which are formed in the higher density                  for H:O used in the present model, the ratio of accretion
+models and which experience less extreme curvature—tend not                 rates is 4:1, due to the 16 times higher mass of oxygen,
+to fill up in this way.                                                     as entered into Equation (1). Under conditions where atomic
+   The kind of micropores investigated by Taquet et al. (2012),             hydrogen mobility dominates all surface processes and accretion
+which appear to be comparable in size to the H2 veins that                  dominates evaporation, this rate should indeed produce a 1:1
+form here, may not therefore be long-lived enough to affect                 formation rate for H2 :H2 O. (For every 1 oxygen that accretes,
+the chemistry significantly. The present model indicates that               4 H atoms will accrete; two are used up, as they rapidly
+such pores would be filled up, although others may develop in               find the O/OH on the surface, to form water. The other two
+their place. In general, however, the low-density model (which              will, on average, meet each other and form H2 .) This analysis
+perhaps provides the most appropriate comparison) tends to                  ignores O2 and H2 O2 formation, each of which would otherwise
+predict a compact, albeit segregated, ice structure.                        remove four and two more hydrogen atoms, respectively, if their
+   The gas-phase chemical abundances used in the model                      oxygen atoms had instead formed surface water. This difference
+presented here represent dense-cloud conditions, under which                accounts for around 40% of the H2 excess over H2 O in the
+most hydrogen takes the form of H2 , resulting in similar H and O           low-density models.
+gas-phase abundances. However, higher values for H are entirely                It may be seen, therefore, that for the lowest density simula-
+plausible, which would result in greater H fluxes onto the grains           tions in particular, the production of H2 is very close to what
+
+                                                                       12
+The Astrophysical Journal, 778:158 (14pp), 2013 December 1                                                                                    Garrod
+
+may be called a “smooth-grain” limit, in which hydrogen atom                fixed in a pre-determined lattice structure. The model also
+mobility is not significantly affected by the presence of strong            allows arbitrary morphologies and structures to be used for the
+binding sites.                                                              underlying dust grain. This includes not only the local surface
+   With increasing density, there are more strong binding sites             roughness of a particle, but the degree of grain porosity, as well
+(due to the more irregular ice structure), while the waiting period         as the choice of a spherical, spheroidal, irregular, or any other
+for the accretion of a new particle is also shorter. These effects          grain shape. The model opens up a large new parameter space
+increase the probability that an accreted hydrogen atom will wait           that will be investigated in future, in conjunction with a more
+for another H to react with it, rather than diffuse to find a free          extensive chemical network.
+oxygen atom elsewhere on the dust/ice surface, thus producing                  The main conclusions of this preliminary study are summa-
+a greater proportion of molecular hydrogen.                                 rized below.
+   For gas densities less than ∼2 × 104 cm−3 , one should expect
+that the ice surface would be similarly smooth and perhaps yet               1. The shape of the ice mantle is irregular, even for low gas-
+more spherical, while the waiting period for accretion would                    density models.
+be greater, all of which should produce H2 :H2 O ratios even                 2. The porosity of the ice is strongly dependent on the gas
+closer to unity. Under such circumstances, the use of rate-                     density, with higher densities producing greater porosity.
+based models that employ generalized binding and diffusion                   3. The small-scale curvature of local regions of the ice/grain
+characteristics should not produce strongly divergent results                   surface has a strong effect on the chemistry and structure
+for H2 production from those obtained here, provided that                       of the ice formed on top. Such considerations can only be
+appropriate characteristic values are chosen. Such an approach                  treated using an off-lattice approach.
+would also require that the stochastic behavior of the chemistry             4. Inward curvature on small scales—as found with micro-
+be treated adequately (e.g., the use of the modified rate equations             pores—allows binding with a greater number of binding
+of Garrod 2008 and Garrod et al. 2009), as the scenario described               partners than on a relatively flat surface. This increases
+clearly falls into the case where standard rate equations should                desorption and diffusion barriers, encouraging the trapping
+fail. It is unclear, however, whether such an approach could                    of mobile species in micropores and strong surface binding
+accurately reproduce the quantity of the resultant H2 that is                   sites.
+retained on the grain surface, which is still determined by                  5. Micropores are formed in the ices, but are rapidly filled
+heterogeneous structural considerations.                                        with H2 molecules, forming veins of H2 . Thus, H2 shows
+                                                                                significant segregation from water molecules in all models.
+                    4.3. Physical Conditions                                 6. Larger pores remain unfilled, as they do not provide suf-
+   The choice of physical conditions investigated in the present                ficient small-scale curvature of the surface to significantly
+study has been limited to the gas density, which controls the                   increase binding potentials.
+rate of accretion onto the grain. The gas density demonstrates               7. For gas densities appropriate to dark interstellar clouds
+a clear effect on the resultant ice structure and therefore on the              (2 × 104 cm−3 ), the ice mantle is fairly smooth and non-
+retention of H2 molecules on the grain. The relative formation                  porous, albeit with veins of H2 throughout.
+rates of O2 and H2 O2 are also seen to be affected by the density            8. Direct deposition of water molecules, such as is used to
+variation, due to the competition between chemical reactions                    produce laboratory amorphous water ice, results in far
+whose rates are dependent on surface diffusion.                                 greater porosity than is achieved when the ice is formed
+   Each of the effects discussed above concerns the interplay                   by surface reactions between accreted atoms.
+between accretion, diffusion, and desorption. The gas density is
+thus not the only parameter that may affect the chemistry and                  This work was partially funded by the NASA Astrophysics
+structure of the ice formed on the grain. Future work will address          Theory Program, grant number NNX11AC38G. The author
+the importance of dust temperature; however, one may predict                thanks the anonymous referee for helpful comments.
+that temperatures higher than the 10 K used here would produce
+more diffusion of oxygen atoms, meaning more compact ices.                                              REFERENCES
+Likewise, lower temperatures would result in more porosity and
+a greater retention of H2 within those structures.                          Acharyya, K., Hassel, G. E., & Herbst, E. 2011, ApJ, 732, 73
+   The present, preliminary model uses a very small grain, of               Angell, C. A. 2004, ARPC, 55, 559
+                                                                            Bondi, A. 1964, JPhCh, 68, 441
+radius 16 Å, as compared with a canonical value of 0.1 μm                   Boogert, A. C. A., Pontoppidan, K. M., Knez, C., et al. 2008, ApJ, 678, 985
+(=1000 Å). However, the final ice-mantle radii are significantly            Chang, Q., Cuppen, H. M., & Herbst, E. 2005, A&A, 434, 599
+larger, at around 150–190 Å. Future models will investigate                 Charnley, S. B. 2001, ApJL, 562, L99
+chemistry on larger grains. The application of the model to a               Chiar, J. E., Adamson, A. J., Kerr, T. H., & Whittet, D. C. B. 1995, ApJ,
+porous dust grain, of explicitly defined structure, would also be              455, 234
+                                                                            Collings, M. P., Anderson, M. A., Rui, C., et al. 2004, MNRAS, 354, 1133
+quite possible.                                                             Cuppen, H. M., & Garrod, R. T. 2011, A&A, 529, A151
+                                                                            Cuppen, H. M., & Herbst, E. 2007, ApJ, 668, 294
+                       5. CONCLUSIONS                                       Cuppen, H. M., van Dishoeck, E. F., Herbst, E., & Tielens, A. G. G. M.
+                                                                               2009, A&A, 508, 275
+   The model presented in this paper is the first off-lattice MC            Dalgarno, A., & Black, J. H. 1976, RPPh, 39, 573
+kinetic model of interstellar dust grain chemistry. The model               Fayolle, E. C., Öberg, K. I., Cuppen, H. M., Visser, R., & Linnartz, H.
+allows a full three-dimensional simulation of chemical kinetics                2012, in EAS Publications Series, Vol. 58, ECLA—European Conference
+and ice structure on a grain surface defined by the positions of its           on Laboratory Astrophysics, ed. C. Stehlé, C. Joblin, & L. d’Hendecourt
+constituent atoms. The use of an off-lattice technique allows the              (Cambridge: Cambridge Univ. Press), 327
+                                                                            Garrod, R. T. 2008, A&A, 491, 239
+precise positions, binding strengths, and diffusion probabilities           Garrod, R. T. 2013, ApJ, 765, 60
+of grain-surface particles to be determined according to the                Garrod, R. T., & Herbst, E. 2006, A&A, 457, 927
+interaction potentials with binding partners; particles are not             Garrod, R. T., & Pauly, T. 2011, ApJ, 735, 15
+
+                                                                       13
+The Astrophysical Journal, 778:158 (14pp), 2013 December 1                                                                                                    Garrod
+
+Garrod, R. T., Vasyunin, A. I., Semenov, D. A., Wiebe, D. S., & Henning, Th.            Ossenkopf, V. 1993, A&A, 280, 617
+   2009, ApJ, 700L, 43                                                                  Perets, H. B., & Biham, O. 2006, MNRAS, 365, 801
+Gibb, E. L., Whittet, D. C. B., Schutte, W. A., et al. 2000, ApJ, 536, 347              Raut, U., Famá, M., Teolis, B. D., & Baragiola, R. A. 2007, JChPh,
+Gillespie, D. T. 1976, JCoPh, 22, 403                                                      127, 204713
+Gould, R. J., & Salpeter, E. E. 1963, ApJ, 138, 393                                     Taquet, V., Ceccarelli, C., & Kahane, C. 2012, A&A, 538, A42
+Hasegawa, T. I., Herbst, E., & Leung, C. M. 1992, ApJS, 82, 167                         Tielens, A. G. G. M., & Allamandola, L. J. 1987, in Interstellar Processes, ed.
+Kimmel, G. A., Dohnálek, Z., Stevenson, K. P., Scott Smith, R., & Kay, B. D.              D. J. Hollenbach & H. A. Thronson, Jr. (Dordrecht: Kluwer), 397
+   2001, JChPh, 114, 12                                                                 Vasyunin, A. I., & Herbst, E. 2013, ApJ, 762, 86
+Konwar, D., Bhute, V. J., & Chatterjee, A. 2011, JChPh, 135, 174103                     Vasyunin, A. I., Semenov, D. A., Wiebe, D. S., & Henning, Th. 2009, ApJ,
+Manicò, G., Ragunı̀, G., Pirronello, V., Roser, J. E., & Vidali, G. 2001, ApJL,           691, 1459
+   548, L253                                                                            Vega, C., Abascal, J. L. F., Conde, M. M., & Aragones, J. L. 2009, FaDi,
+Mathis, J. S. 1996, ApJ, 472, 643                                                          141, 251
+Öberg, K. I., van Dishoeck, E. F., & Linnartz, H. 2009, A&A, 496, 281                  Westley, M. S., Baratta, G. A., & Baragiola, R. A. 1998, Chem. Phys., 108, 8
+Ormel, C. W., Paszun, D., Dominik, C., & Tielens, A. G. G. M. 2009, A&A,                Whittet, D. C. B., Adamson, A. J., Duley, W. W., Geballe, T. R., & McFadzean,
+   502, 845                                                                                A. D. 1989, MNRAS, 241, 707
+
+
+
+
+                                                                                   14
+

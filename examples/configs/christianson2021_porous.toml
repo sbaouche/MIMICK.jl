@@ -1,0 +1,19 @@
+scenario = "christianson2021"
+seed = 35
+
+[physics]
+temperature_K = 10.0
+gas_density_cm3 = 2.0e4
+
+[grain]
+porous = true
+size = "medium"
+
+[run]
+output_intervals = 25
+max_events = 250000
+
+[output]
+directory = "examples/outputs"
+prefix = "christianson2021_porous"
+include_fixed_xyz = true

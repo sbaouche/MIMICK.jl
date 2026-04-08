@@ -1,0 +1,1016 @@
+                                                                                                                                                ORIGINAL RESEARCH
+                                                                                                                                                 published: 15 April 2021
+                                                                                                                                        doi: 10.3389/fspas.2021.643297
+
+
+
+
+                                           Chemical Kinetics Simulations of Ice
+                                           Chemistry on Porous Versus
+                                           Non-Porous Dust Grains
+                                           Drew A. Christianson 1* and Robin T. Garrod 1,2
+                                           1
+                                             Department of Chemistry, University of Virginia, Charlottesville, VA, United States, 2Department of Astronomy, University of
+                                           Virginia, Charlottesville, VA, United States
+
+
+                                           The degree of porosity in interstellar dust-grain material is poorly deﬁned, although recent
+                                           work has suggested that the grains could be highly porous. Aside from inﬂuencing the
+                                           optical properties of the dust, porosity has the potential to affect the chemistry occurring on
+                                           dust-grain surfaces, via increased surface area, enhanced local binding energies, and the
+                                           possibility of trapping of molecules within the pores as ice mantles build up on the grains.
+                                           Through computational kinetics simulations, we investigate how interstellar grain-surface
+                                           chemistry and ice composition are affected by the porosity of the underlying dust-grain
+                                           material. Using a simple routine, idealized three-dimensional dust-grains are constructed,
+                                           atom by atom, with varying degrees of porosity. Diffusive chemistry is then simulated on
+                                           these surfaces using the off-lattice microscopic Monte Carlo chemical kinetics model,
+                            Edited by:     MIMICK, assuming physical conditions appropriate to dark interstellar clouds. On the
+                  Ryan C. Fortenberry,
+University of Mississippi, United States
+                                           porous grain surface, the build-up of ice mantles, mostly composed of water, leads to the
+                     Reviewed by:
+                                           covering over of the pores, leaving empty pockets. Once the pores are completely
+                  Gianfranco Vidali,       covered, the chemical and structural behavior is similar to non-porous grains of the
+  Syracuse University, United States
+                                           same size. The most prominent chemical effect of the presence of grain porosity is the
+                       Albert Rimola,
+Autonomous University of Barcelona,        trapping of molecular hydrogen, formed on the grain surfaces, within the ices and voids
+                                Spain      inside the grain pores. Trapping of H2 in this way may indicate that other volatiles, such as
+                  *Correspondence:         inert gases not included in these models, could be trapped within dust-grain porous
+                 Drew A. Christianson
+                   dac5tt@virginia.edu
+                                           structures when ices begin to form.
+                                           Keywords: astrochemistry, chemical kinetic simulation, dark interstellar clouds, dust porosity, interstellar dust,
+                    Specialty section:     interstellar ice, molecular hydrogen, surface chemistry
+         This article was submitted to
+                       Astrochemistry,
+               a section of the journal    1 INTRODUCTION
+   Frontiers in Astronomy and Space
+                              Sciences
+                                           Dust grains are known to play a major role in the chemical evolution of interstellar clouds and star-
+      Received: 17 December 2020           forming regions. Of critical importance is the production of molecular hydrogen on grain surfaces,
+       Accepted: 02 February 2021
+                                           through the reactions of hydrogen atoms adsorbed from the gas phase (e.g., Gould and Salpeter,
+          Published: 15 April 2021
+                                           1963; Hollenbach and Salpeter, 1971); much of the H2 produced in this way desorbs again, to become
+                            Citation:      the dominant component of the gas in dense, dark clouds. In clouds of sufﬁcient visual extinction, the
+Christianson DA and Garrod RT (2021)
+                                           dust grains may build up ice mantles composed mostly of water, but with substantial amounts of CO,
+ Chemical Kinetics Simulations of Ice
+   Chemistry on Porous Versus Non-
+                                           CO2, NH3 and several other simple species (Boogert et al., 2015). Much of the chemistry that
+                 Porous Dust Grains.       produces these grain-surface molecules involves the surface diffusion of atomic hydrogen, which is
+ Front. Astron. Space Sci. 8:643297.       understood to be mobile even under the cold (∼10 K) conditions of dark clouds (Senevirathne et al.,
+     doi: 10.3389/fspas.2021.643297        2017). By repetitive thermal hopping between surface potential minima (binding sites), H atoms may
+
+
+Frontiers in Astronomy and Space Sciences | www.frontiersin.org                    1                                               April 2021 | Volume 8 | Article 643297
+Christianson and Garrod                                                                                        Chemistry on Porous Interstellar Dust
+
+
+
+meet other reactive species, such as atomic O or N, and react. The        leading to the build up of water ice ﬁlms through chemical
+adsorption of atoms, as well as molecules such as CO, from the            reactions. Those authors found no dangling-bond features that
+gas phase and their subsequent hydrogenation leads to the build           would indicate porosity, and they suggested that the reaction
+up of ice mantles many monolayers in thickness (Cuppen et al.,            energy could be responsible for the compactness of the ice.
+2017).                                                                    Similar work by Accolla et al. (2013) involving D and O2
+    Interstellar dust grains are typically considered to be               deposition likewise found no spectral identiﬁers of porosity.
+composed of either carbonaceous or silicaceous material, both                 Astrochemical models of interstellar ice formation by Garrod
+of which populations may be identiﬁed in the interstellar                 (2013a) used a microscopic Monte Carlo technique to trace the
+medium. By ﬁtting observational extinction values to models               formation of water and several other chemical species through
+that consider the optical properties of dust grains, Mathis et al.        atomic addition reactions. Those authors found that the ability of
+(1977) provided a grain-size distribution for the Milky Way of            oxygen atoms to diffuse on the grain/ice surface over long periods
+dn ∝ a−3.5 da, valid for grains with radii in the range 50 Å< a <         of time allowed them to ﬁnd the strongest binding sites, prior to
+0.25 μm. Weingartner and Draine (2001) produced more detailed             reaction with atomic H, so that the chemically-produced water
+expressions using more recent observational data, providing               molecules would automatically be formed in strong binding sites
+distinct distributions for carbon vs. silicate grains, as well as         that would otherwise correspond to nascent surface
+bringing the minimum size down to molecular scales (i.e., a               inhomogeneities, thus allowing the ice to form smoothly at
+few Å).                                                                   microscopic scales. Whether the production of compact water
+    In chemical kinetic models of interstellar grain-surface              ice is due to the thermal diffusion of atomic oxygen, or to non-
+chemistry, in which the grain-surface populations of various              thermal, reaction-induced diffusion of the water molecule itself,
+atomic and molecular species are traced over astronomical                 the chemical production of water on dust grains appears to lead to
+timescales, a canonical, spherical grain radius of 0.1 μm is              little or no porous structure, in agreement with the existing
+typically chosen to represent all grains in the model. The grain          observational evidence (although it has also been suggested
+surface is assumed to comprise around 1 million binding sites,            that the ﬁlling of water-ice pores with molecules such as CO
+based on a site density of ∼1015 cm−2 (Hasegawa et al., 1992).            could remove the dangling-bond feature; e.g., He et al., 2019).
+Some chemical models of interstellar clouds have considered a                 Similarly, until recently there has been little direct evidence to
+distribution of grain sizes, each having their own independent            indicate either the degree or the precise form of porosity, if any,
+chemistry (Acharyya et al., 2011; Pauly and Garrod, 2016, Pauly           that interstellar dust-grains themselves might assume; however,
+and Garrod, 2018). However, without the existence of a strong             some indirect evidence suggests that interstellar dust grains could
+temperature gradient across the size distribution, the inﬂuence of        be highly porous. While models of scattering by dust typically
+the grain size on the surface chemistry in those models appears to        assume optical properties corresponding to spherical or
+be fairly limited.                                                        spheroidal dust grains of uniform composition, Mathis (1996)
+    Most such chemical kinetic models use the so-called “rate-            tested models using composite dust grains, whose volume could
+equation” approach (see Garrod, 2008), in which the grain-                also be composed of some fraction of empty space, fvac . Mathis
+surface population of each chemical species is traced over                found that models using grains with fvac  0.45 could be
+time; each chemical species is assigned a ﬁxed binding energy             successful in reproducing observational extinction curves
+and barrier against diffusion. While efﬁcient, this technique is          (although see also Weingartner and Draine, 2001); this
+unable to treat the microscopic structure of either the ice mantle        vacuum fraction, which we identify with the porous structures
+or the underlying dust grain itself, as the positions of individual       that we model here (Section 3), was assumed in those models to
+atoms or molecules on the grain are not considered. The dust              be present equally in grains of all sizes.
+grains in these models are thus implicitly smooth and spherical,              Dust grains detected in the comae of comets may also be
+as are the molecular ices that form on their surfaces. Most models        porous, based on analysis of the range of grain sizes and densities.
+therefore say nothing about the possible inﬂuence of grain                In the case of comet 67P, these grains appear to be loose
+morphology or porosity on interstellar molecular abundances,              aggregations of low density (0.1–1 g cm−3) and mean size
+either on the grain surfaces or in the gas phase.                         around 10 μm that are made up of smaller sub-units (Agarwal
+    Experimental investigations of the direct deposition of               et al., 2007). The sub-units themselves are of sizes more
+interstellar ice analogs suggest the possibility for grain-surface        appropriate to interstellar grains, on average around 0.1 μm,
+ices to achieve substantial degrees of porosity (e.g., Raut et al.,       and are thought to be closer in density to the native material
+2007), but no observational evidence has yet been found to                from which they are composed (Mannel et al., 2019), indicating a
+indicate that true interstellar ices, which are formed primarily          low degree of porosity on those size scales. It is unclear, however,
+through surface chemistry rather than direct deposition, should           whether those sub-units could themselves be formed from
+be substantially porous; the dangling bond IR feature associated          smaller structures.
+with porous ASW has not so far been detected in the ISM (Keane                Dust-grain coagulation models appropriate to star- and
+et al., 2001). Laboratory work indicates that the formation of ices       planet-forming environments (Ossenkopf, 1993; Ormel et al.,
+through chemical reactions, rather than direct deposition from            2009) indicate that large, micron-scale grains can become porous,
+the gas phase, appears to be crucial to the degree of porosity. In        but their smallest sub-units are of similar size to the typical
+experiments by Oba et al. (2009), hydrogen atoms and O2                   interstellar dust grains, and therefore do not indicate whether any
+molecules were co-deposited onto Al and D2O surfaces,                     porosity may exist in those smaller grains. Other dust models
+
+
+Frontiers in Astronomy and Space Sciences | www.frontiersin.org       2                                       April 2021 | Volume 8 | Article 643297
+Christianson and Garrod                                                                                         Chemistry on Porous Interstellar Dust
+
+
+
+(Jones et al., 2014) have considered the accretion of carbon atoms          model explicitly the effects of dust-grain porosity on interstellar
+onto existing grains in the outer regions of molecular clouds, as a         grain-surface chemistry.
+mechanism to replenish the dust destroyed through energetic
+processes such as interstellar shocks, in order to explain the
+apparent imbalance between dust formation and destruction in                2 METHODS
+the ISM. This accretion process, which would necessarily occur at
+low dust temperatures (no greater than around 30 K under typical            The model results presented here make use of the off-lattice
+interstellar conditions), could plausibly introduce irregularities to       microscopic Monte Carlo chemical kinetics code MIMICK
+the grain surfaces, or, with a sufﬁcient degree of accretion,               (Model For Interstellar Monte Carlo Ice Chemical Kinetics),
+outright porosity in the outer layers of the grain material.                developed by Garrod (2013a). This model uses an exact
+   Most recently, Potapov et al. (2020) carried out experiments             description of a dust grain in which the positions of all of its
+in which interstellar dust-grain analog particles composed                  constituent atoms are explicitly described. The model traces the
+of amorphous carbon were formed and deposited onto a                        chemistry occurring on the dust-grain surface by similarly tracking
+substrate. Ices of water, CO, and other molecular species                   the positions and movements of the atoms and molecules that are
+were then deposited onto the grains, and their temperature-                 adsorbed onto the surface from the gas phase. The positions of
+programmed desorption proﬁles analyzed. The authors reported                those species on the surface correspond to local potential minima
+behavior indicating that the ices were spread over very large               (binding sites), as determined by the strength of the pairwise
+surface areas, indicating an extreme degree of porosity. They               potentials experienced by each surface particle. Positions may
+proposed that interstellar grains may have surface areas                    change when mobile species make thermal hops between
+enhanced by factors of several hundred, producing maximal                   adjacent binding sites.
+ice thicknesses on the order of 1 monolayer in interstellar                     All of the various physical and chemical processes occurring
+clouds. However, we note that the degree of porosity in                     on the grain, namely adsorption/accretion, thermal desorption,
+interstellar grains themselves would be dependent on the                    thermal hopping and reaction, are treated as a sequence of
+precise mechanism and environment of their formation.                       consecutive events. The Monte Carlo treatment used here
+   Here, we investigate the inﬂuence of interstellar dust porosity          follows that of Gillespie (1976), in which random numbers are
+on the chemistry and composition of ices that form on the dust-             used to determine 1) which process occurs next and 2) the time
+grain surfaces. Dust porosity has the potential to affect the               increment between each such event, based on the calculated rates
+chemistry occurring on dust-grain surfaces, via increased                   of every possible process at that moment in time. In the case of
+surface area, enhanced local binding energies, and the                      thermal diffusion, each individual hop from one binding site to
+possibility of trapping of molecules within the pores as ice                another is treated as a distinct event. Standard rate formulations
+mantles build up on the grains.                                             are used for each of the various processes for each individual
+   Garrod (2013a), mentioned above, introduced a microscopic                atom/molecule on the surface; thus, those rates are dependent not
+Monte Carlo chemical kinetic model for interstellar grain-                  only on the type of atom/molecule in question but on the number,
+surface chemistry that was capable of simulating diffusive                  type, and spatial arrangement of its binding partners.
+chemistry on fully three-dimensional surfaces. The model                        The model employed here uses a somewhat more advanced
+uses an off-lattice treatment, allowing surface particles to                treatment for the calculation of surface binding energies and
+assume positions that are determined entirely by their                      diffusion barriers than that of Garrod (2013a). Clements et al.
+interactions with nearby binding partners. In that study, the               (2018) provide an outline of this treatment, which is
+model was used to simulate the production of water and several              described in detail by Garrod and Deselm (in prep). In
+associated molecules over astronomical timescales; an                       brief, each pairwise interaction between atoms, molecules
+important effect noted by Garrod was the formation of                       or surface particles is treated as a Lennard-Jones (6–12) van
+porosity in the ices, which was dependent on both the                       der Waals potential, with a deﬁned optimal separation, σ, and
+temperature of the dust grain and the rate of accretion of                  a potential well depth, ϵ. When an atom or molecule arrives
+gas-phase atoms onto the grain, as controlled by the gas                    on the surface through adsorption from the gas phase, its
+density; under the dark-cloud conditions used in those                      position is optimized by minimization of the sum of all
+models, the ices produced were found to be non-porous.                      pairwise potentials that it experiences (while the positions
+Here, we use an updated version of the model with a larger                  of the individual binding partners are assumed to be ﬁxed).
+chemical network, such that all of the main interstellar ice                The 6–12 potentials are tuned to have a cutoff separation of
+components may be modeled. The structure of the                             r  2.5σ; any nearby species that fall within this cutoff
+underlying dust grain may be directly controlled by the                     distance are termed “binding partners,” and thus
+placement of the (carbon) atoms from which it is                            contribute to the total binding energy of the adsorbed
+constructed, meaning that any structure can in principle be                 species. Any binding partners that fall within a distance r 
+used; this includes the possible variation of both the large-scale          1.5σ are termed “contiguous,” and may be considered to be in
+morphology of a grain and its microscopic surface roughness.                direct contact with the species in question.
+We run chemical models on both porous and non-porous grains                     The process of diffusion may occur in multiple possible
+of a selection of sizes, using broadly spherical large-scale                directions for a given surface atom/molecule, with each
+structures. These models represent the ﬁrst such attempt to                 direction having its own associated energy barrier. Firstly, the
+
+
+Frontiers in Astronomy and Space Sciences | www.frontiersin.org         3                                      April 2021 | Volume 8 | Article 643297
+Christianson and Garrod                                                                                         Chemistry on Porous Interstellar Dust
+
+
+
+model determines which directions are possible. To do this, all                All surface diffusion considered in this model is based on
+viable diffusion pathways are assumed to pass through saddle-              thermal rates (as deﬁned by the barriers described above); no
+points in the local surface potential; due to the spherical                tunneling contributions to diffusion rates are considered. At
+symmetry of the pairwise potentials, each saddle-point falls               the 10 K temperature used in the models presented here,
+approximately between adjacent pairs of binding partners that              tunneling is not expected to contribute signiﬁcantly to the
+are immediately contiguous to the diffuser (see Garrod, 2013a, for         diffusion rates of hydrogen atoms; quantum calculations by
+a diagram of such an arrangement). Diffusion through that                  Senevirathne et al. (2017) indicate a crossing temperature
+saddle-point may be imagined as a rotation of the diffuser                 (i.e., the temperature at which tunneling begins to dominate)
+about the axis that joins two of those contiguous binding                  of TC (H)  9.7 K for H atoms on amorphous water ice. TC
+partners to each other; those binding partners are termed the              values for other species that could plausibly diffuse via
+“saddle-point pair.” Each saddle-point pair can be identiﬁed               tunneling, e.g., H2, should be expected to be substantially
+geometrically, and has a unique diffusion pathway associated               lower, due to the larger mass involved; the same authors
+with it. (Garrod, 2013a, also provides a more detailed description         found TC (D)  6.9 K on amorphous water ice.
+of the geometric considerations involved in identifying the                    In the present version of the MIMICK model, all surface
+saddle-point pairs). As an example, one may imagine an atom                particles, whether atoms or molecules (or atoms comprising the
+sited atop a triangular arrangement of three contiguous binding            dust grain itself) are considered to be spherical, with a radius of
+partners. Any given pair of those binding partners would                   1.6 Å, such that the optimal separation used in the pairwise
+constitute a saddle-point pair, with rotation around each such             potentials is σ  3.2 Å. This size is chosen to ensure that the
+pair providing a unique direction of diffusion through a potential         physical size of the ice formed on the grains is representative of
+saddle point.                                                              water ice, which is the dominant constituent. Variable values of σ
+    For every atom or molecule on the surface at a given moment,           will be introduced in future work.
+the model holds a list of saddle-point pairs (i.e., diffusion                  Importantly, as in the models of Clements et al. (2018), the
+directions), for each of which a diffusion barrier is also                 thermal desorption of a surface particle follows a speciﬁc
+deﬁned. A diffusion barrier consists of the energy required to             trajectory, which is deﬁned by the vector sum of the pairwise
+break or stretch each surface bond to the furthest distance the            potentials at the starting position. The desorbing particle
+diffuser could reach as a result of rotation around the axis deﬁned        incrementally traces out this trajectory until it reaches the
+by the saddle-point pair. Some existing bonds would be entirely            edge of the calculation-space used in the model. If the
+broken by such a procedure, while others would merely be                   trajectory intersects with other particles then the desorbing
+stretched, while still remaining within the cut-off distance of            particle may be re-accreted. This eventuality is especially
+the van der Waals interaction. The calculation excludes any                important in cases where enclosed surfaces exist within the
+bonds that would be shortened in this procedure. The bonds                 porous structures of the grain. Note that the present model
+between the diffuser and the binding partners that comprise the            does not use the treatment presented by Clements et al. for
+saddle-point pair also do not contribute to the diffusion barrier,         the gradual relaxation of a newly-adsorbed particle. Atoms and
+as the rotation around the saddle-point pair occurs at constant            molecules accreted from the gas phase are assumed to thermalize
+radial distance from each. The diffusion barriers are therefore            immediately on the surface.
+always lower than the total binding energy, and they vary                      Only surface particles that are considered “free” are allowed to
+depending on the direction of diffusion; diffusion events that             diffuse or to desorb. Free particles are deﬁned as those that have
+require the breaking or stretching of stronger pairwise potentials         available at least one surface diffusion pathway, as determined by
+have higher barriers and are therefore less likely to occur. (The          their local geometry. Particles that are completely enclosed by
+key difference between the present treatment and that of Garrod            contiguous binding partners (as would be the case for molecules
+(2013a), is that the older model only considered contiguous                within the bulk ice) have no such pathways. Thus, any particle
+binding partners as contributors to the diffusion barriers and             that is capable of diffusion also has some probability of thermal
+binding energies). If and when a particular diffusion event is             desorption. Counting the number of free particles also provides a
+selected by the Monte Carlo routine according to its barrier-              determination of the number of particles present in the surface
+deﬁned rate, the diffusing particle is allowed to rotate around the        layer of the ice.
+saddle-point pair until it encounters another particle on the other            Reactions between surface species are allowed to occur when
+side; its position is then re-optimized based on all of the pairwise       the reactants become contiguous, whether that be through
+potentials experienced in its new location.                                diffusion, adsorption, or as the result of an earlier reaction.
+    The full diffusion procedure described above, while being              Once contiguous, that reaction between speciﬁc particles is
+approximate in the determination of diffusion barriers and                 considered as a process that competes with all others to be the
+prescriptive in the choice of available directions, obviates the           next event in the sequence. If the reaction has no activation
+need to evaluate directly the potential energy surface involved in         energy barrier, then it is assigned a rate equal to the sum of the
+every possible diffusion event of every surface species; such a            characteristic vibrational frequencies of the reactants. The rates of
+simpliﬁcation is essential to allow this kinetic model to run on           reactions that have activation energy barriers are further
+manageable timescales.                                                     moderated by an efﬁciency factor representing the faster of
+
+
+
+
+Frontiers in Astronomy and Space Sciences | www.frontiersin.org        4                                       April 2021 | Volume 8 | Article 643297
+Christianson and Garrod                                                                                                   Chemistry on Porous Interstellar Dust
+
+
+
+
+                                                                                      too rapidly to allow product desorption (Pantaleone et al., 2020).
+                                                                                      In most kinetic models that include the CD mechanism, while its
+                                                                                      inclusion may be important to the abundances of certain gas-
+                                                                                      phase species (such as methanol) that do not apparently have a
+                                                                                      viable gas-phase formation mechanism, the inﬂuence on the
+                                                                                      abundances of surface species is relatively minor. We therefore
+                                                                                      leave the inclusion of this desorption mechanism in the MIMICK
+                                                                                      model to future work.
+
+                                                                                      2.1 Construction of the Dust Grains
+                                                                                      Three sizes of non-porous grain are constructed for use in the
+                                                                                      chemical model, with radii of approximately 50, 75, and 100 Å. In
+                                                                                      each case, this begins with the generation of a spherical grain
+                                                                                      composed of atoms in a simple cubic arrangement, placed at their
+                                                                                      optimal separations, σ. Because the chemical model MIMICK
+                                                                                      requires only the surface of the grain to be deﬁned, a sphere of
+                                                                                      material is removed from the center, leaving a shell that is
+                                                                                      substantially thicker than the cutoff distance of the potentials
+                                                                                      used by MIMICK. The process up to this point is identical to that
+                                                                                      used by Garrod (2013a), albeit with much larger grains in the
+                                                                                      present case.
+                                                                                          To produce an amorphous surface structure, the simple-cubic
+                                                                                      grain is ﬁrst compressed in all three dimensions by a factor 0.75.
+                                                                                      The position of each atom is then offset in a randomized
+                                                                                      direction, by a random distance ranging from 0–σ. These two
+                                                                                      procedures randomize the positions of the atoms sufﬁciently to
+ FIGURE 1 | Ray-traced images of the ﬁve grain types used in the
+ chemical models. All grains are composed of a collection of spheres
+                                                                                      remove all trace of the original simple cubic micro-structure,
+ representing carbon atoms. Top row: the three non-porous grains; middle              while retaining the spherical shape. Each atom in the grain is then
+ row: the two porous grains, of comparable size to the two largest non-               allowed to relax, according to a randomized sequence, using
+ porous grains; bottom row: the cross sections of the two porous grains. From         Lennard-Jones type potentials of arbitrary, uniform strength.
+ left to right, grains have a radius approximately 50, 75, and 100 Å. Note that       This ensures that all of the atoms in the grain are at
+ the inner portions of the grains are removed to simplify the chemical kinetics
+ calculations; the inner void is completely inaccessible to surface atoms and
+                                                                                      appropriate distances from each other. The upper row of
+ molecules.                                                                           Figure 1 shows the non-porous grains produced in this way;
+                                                                                      the surface of each is amorphous, while retaining a well deﬁned
+                                                                                      spherical morphology at large scales.
+either the thermal reaction probability (Boltzmann factor) or a                           To produce a porous grain, a smaller grain core is initially
+probability based on tunneling through a rectangular barrier, as is                   created using the method described above. The largest porous
+typically employed in the usual rate-equation based models (e.g.,                     grain uses the smallest non-porous grain as its core, while the
+Hasegawa et al., 1992).                                                               medium-sized porous grain uses a core of radius 25 Å. The
+    Many typical (non-MC) kinetic models of grain-surface                             chemical model is then employed to deposit more (carbon)
+chemistry include a chemical desorption (CD) mechanism,                               atoms from the gas phase onto this core surface. The
+whereby the energy released in the formation of a molecule                            trajectories of the incoming atoms are entirely randomized.
+via a surface reaction is sufﬁcient to allow the                                      Upon landing, no chemistry or surface diffusion is allowed, but
+molecule–surface bond to be broken and the reaction product                           the positions of the accreting atoms are optimized, again using
+to desorb into the gas phase (Garrod et al., 2007). This                              Lennard-Jones potentials. This hit-and-stick type approach
+mechanism is usually assumed to occur with an efﬁciency of                            results in open, porous structures. The accretion of atoms is
+approximately (or sometimes precisely) 1%; in the remainder of                        halted when the maximum radial position of any atom
+cases, the reaction energy would be lost through vibrational                          (centered on the zero-position of the grain core) is equal to
+interactions with the surface and the product would remain                            the maximum radial position of atoms in either the
+on the grain. Experimental studies (Minissale et al., 2016) have                      intermediate- or the large-sized non-porous grain; the
+conﬁrmed that this process can occur, typically with greater                          resulting porous portions of each grain have a maximum
+probability on bare-grain analogs than on the amorphous                               thickness ∼50 Å, but the average is closer to 40 Å. The
+water ice that is expected to build up on the grain surfaces.                         porosity of the porous portions of both grains is measured
+For most reactions, those experiments obtained only upper limits                      to be ∼64%. Taking into account the non-porous core of each
+to the efﬁciency, on the order of 10%. Recent ab initio molecular                     grain, this produces overall porosities of 61 and 53% for the
+dynamics studies of the H + CO → HCO reaction system on                               medium and large grains, respectively. The latter is not far
+crystalline water ice indicate that energy loss to the surface occurs                 from the value used by Mathis (1996).
+
+
+Frontiers in Astronomy and Space Sciences | www.frontiersin.org                   5                                      April 2021 | Volume 8 | Article 643297
+Christianson and Garrod                                                                                                   Chemistry on Porous Interstellar Dust
+
+
+
+TABLE 1 | Initial gas-phase abundances as a fraction of total hydrogen.              used by Garrod (2013b). The grains in our models begin with no
+Chemical species                                        Fractional abundance         ice mantles. To better represent the composition of ices in dark
+                                                                                     clouds, a proportion of the carbon and oxygen budgets is
+H2                                                               0.4999              incorporated into CO. Most of the hydrogen budget is
+H                                                          2.0 × 10− 4 (Fixed)
+                                                                                     assumed to be in the form of molecular hydrogen, with the
+O                                                              2.7 × 10− 4
+C                                                              9.0 × 10− 5           atomic H abundance also chosen to represent typical dark cloud
+N                                                              7.5 × 10− 5           values. Gas-phase H2 is not allowed to adsorb onto the grains,
+CO                                                             5.0 × 10− 5           following Garrod (2013a); this simpliﬁcation is necessary to allow
+                                                                                     the models to run on manageable timescales.
+                                                                                         As the models progress, atoms and molecules in the gas accrete
+                                                                                     onto the grain surface, depleting the gas-phase budget of each and
+   The ﬁve different grains created for the chemical simulations                     thus reducing the amount still available for the further growth of
+range in size from 50–100 Å in radius. This is smaller than the                      the ice mantles. However, an exception is made in the treatment
+typical value of 0.1 μm (1,000 Å) used in chemical models,                           of the atomic H budget. To ensure that its rate of adsorption is
+although smaller grains such as these would be more                                  always appropriate to dark cloud values, its abundance in the gas
+numerous in the distribution and should provide a larger                             phase is held steady at its initial value. In full gas-grain models of
+fraction of the available surface area for accretion, assuming                       dark cloud chemistry, gas-phase processes such as cosmic-ray
+non-porous, spherical grains. Smaller grains are also more                           induced dissociation allow the gradual release of some hydrogen
+computationally favorable using the microscopic Monte Carlo                          locked up in H2 back into atomic form, meaning that the
+kinetics approach, as larger grains generate larger ices composed                    fractional abundance of H is maintained at some base value,
+of greater numbers of atoms and molecules, each of which must                        even though other species may become strongly depleted from
+be handled individually.                                                             the gas phase over time. This simple ﬁx to the code avoids having
+   During the main chemical simulations, the atoms comprising                        explicitly to model the gas-phase chemistry.
+the dust grains are ﬁxed in place and do not participate in any                          The model assumes that the sticking coefﬁcient for all species
+chemical reactions, either directly or as a catalyst. Their main                     is unity, following typical assumptions used in other models.
+function is to deﬁne the physical surface of the grain.                              Experimental work by He et al. (2016b) indeed found a sticking
+                                                                                     coefﬁcent of 1 for CO (the only adsorbing molecule in our
+2.2 Physical and Chemical Conditions                                                 model), although their low-temperature value for H2 was in
+To represent a dark interstellar cloud (or, more precisely, a dark                   the 0.6–0.7 range. The sticking coefﬁcient for atomic H on an
+cloud core), the gas density is set to nH  2 × 104 cm−3 and both                    amorphous water surface was calculated to be 0.980 by Dupuy
+the grain and gas temperatures are set to 10 K (e.g., Bergin and                     et al. (2016) at dust/gas temperatures of 10 K. Sticking coefﬁcients
+Tafalla., 2007); similar conditions have been used in past models                    for H on amorphous carbon surfaces are not well deﬁned,
+of dark cloud chemistry (e.g., Hasegawa et al., 1992; Garrod et al.,                 although Pirronello et al. (1997) suggest it could be
+2007). Although no gas-phase chemistry is included in these                          appreciably less than one. Experiments by Chaabouni et al.
+models, the gas density and temperature determine the rates of                       (2012) ﬁnd a value of 1 for silicate surfaces, however.
+accretion of gas-phase species onto the grain.                                           The model includes 39 chemical species and 70 different
+   The gas-to-dust ratio by number is tailored for the speciﬁc                       reactions, allowing C, O, N and CO to be hydrogenated all the
+grain size used in each model run, to maintain a consistent mass                     way to CH4, H2O, NH3 and CH3OH. Molecules such as H2, C2,
+ratio of 100:1 appropriate to the Milky Way. This inﬂuences the                      O2, N2 and CO may also be formed on the grain surfaces, along
+total number of atoms initially available in the gas phase in our                    with various others. Table 2 details each of the reactions included
+models. The chosen grain size used in each model run is assumed                      in the model, with the assumed activation energy barriers and
+to be representative of the entire dust population, assuming a                       barrier widths indicated; this network is a simpliﬁed version of
+mass density of 3 g cm−3 for grain material. As grain size                           that presented by Garrod (2013b). Most of the reactions
+increases, the number of representative dust grains must                             occurring on the grains are initiated by the diffusion of atomic
+decrease, thus increasing the amount of gas per dust grain.                          H to meet its reaction partners, although reactions may occur in
+For the large grain, a gas-to-dust ratio by number of 1010 is                        any situation in which two reactants come into contact. Table 3
+used, which corresponds speciﬁcally to the number of hydrogen                        provides a selection of important pair-wise potentials used in the
+atoms present in either H or H2 at the start of the models. The                      model, which determine both the binding energies and diffusion
+medium and small grains use lower values, as scaled by volume.                       barriers experienced locally by surface species. The potentials are
+For comparability between the chemical models, the gas-to-dust                       somewhat lower than those used by Garrod (2013a), which
+ratios used for the large- and medium-sized porous grains are the                    reﬂects the fact that contributions to the binding of all local
+same as those of their non-porous equivalents.                                       species within the cutoff distance are now considered, not only
+   The total budget (i.e., number of atoms) of each element used                     those species that are contiguous to the particle in question, which
+in the model is generated based on the gas-to-dust ratio and the                     was the previous method. As described by Garrod (2013a), the
+abundance of each, relative to total hydrogen. The assumed gas-                      pairwise potentials are intended to reproduce the overall binding
+phase composition at the beginning of each model is shown in                         energies of the species in question on surfaces of, for example,
+Table 1, based on the initial gas-phase elemental abundances                         pure amorphous water.
+
+
+Frontiers in Astronomy and Space Sciences | www.frontiersin.org                  6                                       April 2021 | Volume 8 | Article 643297
+Christianson and Garrod                                                                                                           Chemistry on Porous Interstellar Dust
+
+
+
+TABLE 2 | The reaction network used in MIMICK. Activation barriers, where present, are in units of Kelvin, with barrier widths in Angstrom.
+
+Reaction                                  Ea (K)               Width (Å)                            Reaction                            Ea (K)               Width (Å)
+
+H + H → H2                                  —                      —                           O + CH → HCO                               —                     —
+H + O → OH                                  —                      —                          O + CH2 → H2CO                              —                     —
+H + OH → H2O                                —                      —                          O + CH3 → CH3O                              —                     —
+H + O 2 → O 2H                              —                      —                           O + CO → CO2                             1,000                  1.27
+H + O 2H → H 2O2                            —                      —                        O + HCO → H + CO2                             —                     —
+H + O2 → OH + O2                            —                      —                          OH + OH → H2O2                              —                     —
+H + H2O2 → OH + H2O                       1800                    1.00                      OH + CH2 → CH2OH                              —                     —
+H + C → CH                                  —                      —                        OH + CH3 → CH3OH                              —                     —
+H + CH → CH2                                —                      —                    OH + CH3OH → H2O + CH2OH                         359                   1.00
+H + CH2 → CH3                               —                      —                    OH + CH3OH → H2O + CH3O                          852                   1.00
+H + CH3 → CH4                               —                      —                      OH + CH4 → H2O + CH3                          1780                   1.00
+H + N → NH                                  —                      —                        OH + CO → H + CO2                             80                   1.00
+H + NH → NH2                                —                      —                            N + N → N2                                —                     —
+H + NH2 → NH3                               —                      —                         CH3 + CH3 → C2H6                             —                     —
+H + CO → HCO                              2,320                   1.35                     CH3 + HCO → CH3CHO                             —                     —
+H + HCO → H2 + CO                           —                      —                      HCO + HCO → HCOCHO                              —                     —
+H + HCO → H2CO                              —                      —                      CH3 + CH3O → CH3OCH3                            —                     —
+H + H2CO → CH2OH                          4,500                   1.35                    CH3 + CH2OH → C2H5OH                            —                     —
+H + H2CO → CH3O                           2,320                   1.35                   HCO + CH3O → HCOOCH3                             —                     —
+H + H2CO → H2 + HCO                       2,960                   1.22                  HCO + CH2OH → HCOCH2OH                            —                     —
+H + CH2OH → CH2OH                           —                      —                            C + C → C2                                —                     —
+H + CH2OH → H2 + H2CO                       —                      —                           C + CH → C2H                               —                     —
+H + CH3O → CH3OH                            —                      —                          C + CH2 → C2H2                              —                     —
+H + CH3O → H2 + H2CO                        —                      —                          C + CH3 → C2H3                              —                     —
+H + CH4 → H2 + CH3                        5,940                   2.17                        CH + CH → C2H2                              —                     —
+H2 + C → CH2                              2,500                   1.00                       CH + CH2 → C2H3                              —                     —
+H2 + CH2 → CH3 + H                        3,530                   1.00                       CH + CH3 → C2H4                              —                     —
+H2 + CH3 → H + CH4                        6,440                   1.00                       CH2 + CH2 → C2H4                             —                     —
+H2 + NH2 → H + NH3                        6,300                   1.00                       CH2 + CH3 → C2H5                             —                     —
+H2 + OH → H + H2O                         2,100                   1.00                         H + C 2 → C 2H                             —                     —
+O + O → O2                                  —                      —                          H + C 2H → C 2H 2                           —                     —
+O + OH → O2H                                —                      —                          H + C 2H 2 → C 2H 3                       1,300                  1.00
+O + O2 → O3                                 —                      —                          H + C 2H 3 → C 2H 4                         —                     —
+O + O2H → O2 + OH                           —                      —                          H + C 2H 4 → C 2H 5                        605                   1.00
+O + C → CO                                  —                      —                          H + C 2H 5 → C 2H 6                         —                     —
+
+
+
+
+                                                                                       binding energy for each chemical species in the network (in
+TABLE 3 | Pairwise potentials, ϵ (K), between selected surface species.                increments of 0.05), which are calculated at every output time in
+                        Grain carbon                   H2O                   CO        the model. In around 99% of atomic-H surface diffusion events,
+                                                                                       the barrier of the successful diffusion direction lies in the range
+H                             45                         45                   45       0.25–0.7 times the local binding energy, with around 18–20% of
+H2                            40                         40                   40
+                                                                                       those barriers falling in the 0.4–0.45 range, which is the most
+C                            100                        100                  100
+O                            100                        100                  100       populous bin. The average binding energy of an H atom on the
+N                            100                        100                  100       ﬁnal (outer) surface of the ice mantles is approximately 460 K.
+OH                           300                        450                  120       This compares well with the value used in many past gas-grain
+CO                           120                        120                  120       models (e.g., Garrod, 2013b) of 450 K; DFT calculations by
+N2                           125                        125                  120
+O2                           150                        150                  120
+                                                                                       Wakelam et al. (2017b) indicate values of 400 K and 680 K for
+CO2                          280                        280                  120       H on water, dependent on the method used. Using our model’s
+CH4                          180                        180                  120       average binding energy of 460 K, the diffusion barriers in the
+NH3                          520                        700                  120       above fractional range produced by the model provide absolute
+CH3OH                        320                        640                  120
+                                                                                       values in the range 115–322 K, with the most common falling in
+H 2O                         350                        700                  120
+                                                                                       the 184–207 K bin. Senevirathne et al. (2017), based on their
+                                                                                       calculations for H on amorphous water ice, recommended a
+                                                                                       representative ratio of diffusion barrier to binding energy for
+   The barriers against diffusion in any direction are always lower                    H of 0.37; combined with their representative binding energy of
+than the corresponding binding energies for a particular particle                      661 K (57 meV), this suggests a diffusion barrier of 243 K. This
+in a particular binding site, although different directions of                         latter value in particular seems fairly consistent with our range of
+diffusion typically have different values. The models produce                          values, in spite of the higher overall binding energy. Indeed,
+as an output the distribution of the ratios of diffusion barrier vs.                   looking at the actual distribution of diffusion barriers produced
+
+
+Frontiers in Astronomy and Space Sciences | www.frontiersin.org                    7                                             April 2021 | Volume 8 | Article 643297
+Christianson and Garrod                                                                                        Chemistry on Porous Interstellar Dust
+
+
+
+by those authors, their most common diffusion barriers lie in the          dependent on the cross-sectional area presented by the combined
+∼175–230 K range, which coincides well with our most                       grain and ice mantle, averaged over all solid angles (the details of
+common bin.                                                                the accretion process are described in detail by Garrod, 2013a).
+   For H2, the model produces average binding energies of                  The different sizes and morphologies of the grains thus affect the
+around 380–395 K; Garrod (2013b) use a value of 430 K. The                 cross-sectional area presented to gas phase species, while those
+calculations of Wakelam et al. (2017b) for the H2–H2O dimer                cross sections also rise as the ice mantles grow over time. For
+suggest a binding energy of 800 K, but full cluster calculations by        purposes of comparison between models, it is therefore helpful to
+Ferrero et al. (2020) for amorphous solid water give a value in the        deﬁne output times in relative terms, corresponding to the
+range 226–431 K, in keeping with our model values. The                     amount of depletion from the gas phase. This measure is more
+experimental measurements of He et al. (2016a) indicate                    instructive than, for example, a determination of the number of
+binding energies in a range between 322 and 505 K, with the                ice molecules on the grains or the thickness of the ice, as it makes
+former corresponding to high H2 coverage and the latter to low             no assumptions about the chemical or physical form that the ice
+coverage. Our models produce binding energies for CO and O2 of             mantles take. Each model is set up to produce outputs for 1,000
+around 1015 K and 1240 K, respectively; these are somewhat                 different time values, which here we will refer to as “intervals.”
+higher and somewhat lower, respectively, than the calculations             Those intervals are evenly spaced in the amount of O, C, N and
+by Ferrero et al. (2020) although our values fall comfortably              CO that have been accreted from the gas phase as a fraction of the
+within the range of experimental values quoted by those authors            initial amount (which varies depending on the size of the grain,
+(870–1600 K for CO and 914–1520 K for O2).                                 via the gas-to-dust ratio). Each interval corresponds to a roughly
+   For H2O, the model produces an average binding energy                   equivalent amount of ice build-up, but as time goes on and
+around 4,750 K. The outer ice surface contains a selection of              depletion from the gas phase increases, the timescale required to
+molecules besides water, so the effective binding energy of a water        complete one interval lengthens. The ﬁnal populations of the
+molecule is somewhat lower than might be expected on a pure                grain-surface molecules achieved in each grain-size model scale
+water ice; a common value used in rate-equation models is                  roughly with the volume ratio of the underlying grains.
+5,700 K (Garrod, 2013b). The calculations of Wakelam et al.                    The run-time (wall time) of the models ranges from a few days
+(2017a) indicate values of 4,800 or 5,300 K based on water dimers          to two weeks, depending on the size of the dust grain.
+or clusters, while Ferrero et al. (2020) obtain a range of                     For each grain size and morphology used in the models, a total
+3,605–6,111 K. Experiment also provides a range of values,                 of three physically and chemically identical runs are carried out,
+although Sandford and Allamandola (1990) obtain 4815 K for                 with the only difference being the initial random number seed
+unannealed water ice that is very close to our value. Again, we            used in the Monte Carlo algorithm. This ensures that the model
+note that our value is produced with a water-dominated ice                 results are reproducible, and to some extent demonstrates the
+mixture that includes all of the typically observed interstellar           degree of random variation in the chemical abundances.
+solid-phase species, rather than pure water. In practice, at the low
+temperatures used in the present models, the rates of diffusion
+and desorption of water molecules are negligible.                          3 RESULTS
+   The model does not consider the inﬂuence of the condensation
+energies of adsorbed species, the energy released by chemical              Figure 2 shows ray-traced images of the cross-sections through
+reactions, nor the effects of high-energy photons on the overall           the large porous and non-porous grains, at selected points in the
+temperature of the grain/ice. Although the associated                      model runs. From left to right, the images depict the growth of the
+temperature ﬂuctuations could be substantial for very small                ice mantles at comparable moments (based on the degree of gas-
+grains (e.g., Cuppen et al., 2006), they are beyond the scope of           phase depletion of heavy species). For the non-porous grain, the
+the present model. The recent modeling simulation of water-ice             material from the gas phase builds up relatively uniformly over
+deposition by Clements et al. (2018) included a treatment for the          the entire surface. There is also no indication of empty pockets.
+non-thermal diffusion of newly-adsorbed molecules, caused by               Based on the results of the hydrogen/oxygen system modeled by
+the excess energy gained as they are accelerated into the surface          Garrod (2013a), the ice produced on dust grains under dark-
+potential. That treatment was tuned speciﬁcally for water                  cloud physical conditions should be non-porous, as heavy atoms
+molecules, and we do not extend it here to other species. In               accreted from the gas phase would have ample time to diffuse on
+any case, the ability of the adsorbed atoms in the present model to        the surface, ﬁnding and ﬁlling any nascent surface
+exhibit some degree of thermal diffusion following adsorption              inhomogeneities, which tend to manifest initially as stronger
+makes this simpliﬁcation less important under the conditions               binding sites due to their local curvature.
+tested here.                                                                  For the porous dust grains, after a sufﬁcient amount of ice
+   The models are run for simulated times on the order of tens of          mantle has been built up (interval 100), the surface appears to
+thousands of years, and by the end of each model run around half           be relatively uniform as well. However, looking below the
+of the heavy atoms have been depleted from the gas phase,                  surface, there are some differences. Firstly, rather than ﬁlling
+forming ices on the grain surfaces. By the end of its run-time,            up the pores in the grain material, the ice ﬁlls them only
+each model is thus on the cusp of experiencing strong gas-phase            partially, with some porosity remaining as the ice builds up
+depletion which would slow the further growth of the ice mantle.           over the top, leaving empty pockets that are not present in the
+The time taken to build up an ice mantle of a particular size is           non-porous grains. Secondly, there appears to be a collection
+
+
+Frontiers in Astronomy and Space Sciences | www.frontiersin.org        8                                      April 2021 | Volume 8 | Article 643297
+Christianson and Garrod                                                                                                                    Chemistry on Porous Interstellar Dust
+
+
+
+
+ FIGURE 2 | Ray-traced, cross-sectional images of the large (100 Å radius) non-porous (top) and large porous (bottom) grain types at different stages of ice build-
+ up; left to right: interval 0, interval 100, interval 500, interval 1,000. Gray spheres represent the carbon atoms composing the dust grain. Grain-surface atoms are
+ represented by spheres of white (H), red (O), black (C) and blue (N). Molecules are similarly represented as collections of such atoms in appropriate structures. H2
+ molecules are colored yellow for ease of identiﬁcation.
+
+
+
+
+ FIGURE 3 | Ray-traced, cross-sectional images of the large (100 Å radius) porous grain type at the early stages of ice build-up, corresponding to the grain shown in
+ the bottom row of Figure 2; here, the cross-section at a different angle is shown. Left to right: interval 25, interval 50, interval 100. The three upper panels show the full
+ cross-section, while the lower panels show close-up images of the same small region of the grain at each of the three intervals. Gray spheres represent the carbon atoms
+ composing the dust grain. Grain-surface atoms are represented by spheres of white (H), red (O), black (C) and blue (N). Molecules are similarly represented as
+ collections of such atoms in appropriate structures. H2 molecules are colored yellow for ease of identiﬁcation.
+
+
+
+of molecular hydrogen gathered in those remaining porous                                    structures are gradually ﬁlled, sometimes leaving voids in the ice.
+structures.                                                                                 While much of the volume of the pore voids present in the
+   Figure 3 shows cross-sectional close-up images of the large                              original grain is ﬁlled, some of the bare grain surface remains and
+porous grain at early times in the ice-mantle evolution. Porous                             there are internal ice surfaces formed where the pores are not
+
+
+
+Frontiers in Astronomy and Space Sciences | www.frontiersin.org                         9                                                 April 2021 | Volume 8 | Article 643297
+Christianson and Garrod                                                                                                              Chemistry on Porous Interstellar Dust
+
+
+
+TABLE 4 | The total abundance of some notable ice species averaged over three runs. The ﬁnal time of each model is also indicated, which corresponds to interval 1,000 in
+each case.
+
+                                                         Non-Porous                                                                         Porous
+Species              Small (34,885 yr)                Medium (56,417 yr)                  Large (71,851 yr)           Medium (66,636 yr)                Large (83,484 yr)
+
+H                              7                               32                                 62                            43                               92
+H2                            31                              214                                463                           363                              895
+C                             47                               69                                193                            98                              200
+O                             42                               75                                160                           100                              177
+N                             84                              170                                507                           250                              522
+OH                           116                              109                                338                           205                              341
+CO                          3,002                           10,699                             23,180                        10,739                           22,943
+N2                         10,420                           36,876                             82,028                        38,565                           82,163
+O2                           182                              467                              1,319                           609                            1,339
+CO2                        33,240                          121,364                            263,505                       122,636                          262,636
+CH4                          906                             4,208                              8,466                         3,879                            8,907
+NH3                        16,560                           63,815                            134,897                        62,443                          134,043
+CH3OH                        502                             2,549                              4,958                         2,297                            5,353
+H 2O                       67,187                          247,960                            533,161                       249,904                          534,938
+
+
+
+
+TABLE 5 | The fractional abundance of some notable ice species relative to the             shown are the mean ﬁnal populations of the three random
+total water ice, averaged over three runs.                                                 number-seed runs for each setup. The ﬁnal time in each
+                                                                                           model is also indicated. Table 5 shows the same population
+                           Non-Porous                             Porous
+                                                                                           data given as a fraction of the total water on the grains, which
+Species         Small        Medium          Large         Medium          Large
+                                                                                           allows an easier comparison between models. The porous grains
+H              1.09e-4        1.24e-4       1.16e-4        1.72e-4         1.72e-4         take a little longer to reach their ﬁnal state (i.e., the same amount
+H2             4.57e-4        7.09e-4       8.69e-4        1.45e-3         1.67e-3         of ice) as, compared with their non-porous equivalents, the
+C              6.99e-4        4.32e-4       3.63e-4        3.92e-4         3.74e-4         porous grains present slightly smaller accretion cross sections.
+O              6.29e-4        4.71e-4       3.00e-4        4.00e-4         3.30e-4
+                                                                                               Comparing between models, ﬁrstly we may consider the effect
+N              1.25e-3        1.02e-3       9.52e-4        9.99e-4         9.76e-4
+OH             1.72e-3        8.16e-4       6.33e-4        8.19e-4         6.38e-4         of grain size, by contrasting the relative abundances achieved in
+CO             4.47e-2        4.36e-2       4.35e-2        4.30e-2         4.29e-2         each of the three non-porous grain models. The abundance data
+N2             1.55e-1        1.54e-1       1.54e-1        1.54e-1         1.54e-1         suggest that variation in size has little effect on the relative
+O2             2.71e-3        2.34e-3       2.47e-3        2.44e-3         2.50e-3         abundances of the main ice constituents, such as CO, CO2,
+CO2            4.95e-1        4.91e-1       4.94e-1        4.91e-1         4.91e-1
+CH4            1.35e-2        1.46e-2       1.59e-2        1.55e-2         1.67e-2
+                                                                                           and other stable molecules. CO reaches a population a little
+NH3            2.46e-1        2.50e-1       2.53e-1        2.50e-1         2.51e-1         over 4% of total water, while CO2 is at around 49%. In
+CH3OH          7.47e-3        8.52e-3       9.30e-3        9.19e-3         1.00e-2         comparison to observational values toward background stars,
+                                                                                           the latter is a little high, while the former is a little low;
+                                                                                           observational lower and upper values are 9–67% and 14–43%,
+completely ﬁlled. H2 molecules, marked in yellow, can also be                              respectively (Boogert et al., 2015). This may be explained by our
+seen more clearly in Figure 3; some are apparently bound directly                          use of static physical conditions throughout the model run,
+to the grain material itself, while others are embedded in the ice.                        combined with the lack of gas-phase chemistry. The initial
+Notably, the H2 molecules present at interval 25 (left-most                                chemical abundance of CO is representative of a somewhat
+images) seem mostly to retain their positions at later intervals,                          evolved gas-phase chemistry, while that of atomic oxygen is
+indicating that they are well ﬁxed into those structures. It may be                        more appropriate to early times; this combination therefore
+noted that the ices that form once the pores in the grain material                         leads to a somewhat higher degree of conversion of CO to
+are covered over are themselves non-porous; as found by Garrod                             CO2 than observations would suggest.
+(2013a), under dark-cloud conditions, oxygen and other atoms                                   The fractional abundances of volatile species on the grains do
+have long enough pre-reaction lifetimes before they react with the                         not scale so well with grain size; C, O, N and OH are seen to fall
+more mobile H atoms (producing e.g., water), that they may                                 with increasing grain size. The absolute abundances of these
+diffuse enough to ﬁnd strong surface binding sites, leading to a                           species increase with greater grain radii, but not at the r3 ratio
+smoothing of the ice surface. The porosity that is present in the ice                      seen for stable species. However, these values are likely reﬂective
+by the end of the model runs is due to the initial presence of                             of the lifetime of such species against reaction with a newly-
+porosity in the grain material. The ﬁnal grain/ice does not retain                         accreted H atom on the grain surface, which is more dependent
+that same degree of porosity, as the ice partially ﬁlls the original                       on grain surface area than on total volume. The differences
+voids, and then forms non-porous ice once those are fully                                  between grain-size models do not otherwise seem to affect the
+enclosed.                                                                                  resultant chemical compositions of stable molecules.
+   Table 4 shows the absolute number of atoms and molecules                                    The two porous grains may also be compared. Fractional
+resident on the grain surfaces at the end of each model. Values                            abundances between the medium- and large-sized porous
+
+
+
+Frontiers in Astronomy and Space Sciences | www.frontiersin.org                      10                                             April 2021 | Volume 8 | Article 643297
+Christianson and Garrod                                                                                                     Chemistry on Porous Interstellar Dust
+
+
+
+                                                                                        convergence in behavior after that initial jump. It is evident that
+                                                                                        the enhancement in H2 population at those early stages becomes a
+                                                                                        permanent feature of the ice, as the offset is retained right until
+                                                                                        the end of the models. The growth in the H2 populations toward
+                                                                                        the end of both sets of models is caused by the falling rates of
+                                                                                        accretion of heavy species from the gas phase, as their limited
+                                                                                        budgets run out, while H atoms remain plentiful throughout,
+                                                                                        increasing the probability of H2 production (the same effect is
+                                                                                        seen in Figure 5).
+                                                                                            There are several possible explanations for the larger
+                                                                                        population of H2 on the porous grains. We propose the
+                                                                                        following as the most likely: 1) the porous surface enhances
+                                                                                        the overall conversion of H into H2, with mobile H2 formed in the
+                                                                                        pores diffusing away to be incorporated into the general bulk ices;
+                                                                                        2) the porous surface enhances production rates locally within the
+                                                                                        pores, leading to the build-up of H2 where it is formed; 3) H2 that
+                                                                                        is formed anywhere on the grain surface may diffuse into the
+ FIGURE 4 | The amount of molecular hydrogen present on the grain vs.                   pores, where it becomes trapped.
+ relative time intervals, for the large porous and non-porous grain models. The             Figure 5 shows the total number of H2 molecules formed
+ solid lines show a moving average (of period 10) over the three runs for either
+ grain type, with the data from the individual runs plotted as individual
+                                                                                        throughout each model; the plot shows all of the three runs for
+ points. Interval 1,000 corresponds to the end time of the models shown,                both the large porous and large non-porous grains. The overall
+ which are shown individually for each model in Table 4.                                production of H2 is extremely similar between models and grain
+                                                                                        sizes, including at the early times when the effects of the porosity
+                                                                                        manifest. Any difference may be accounted for by slight
+grains are again similar for stable species, while the atoms and                        variations in the sizes of the porous and non-porous dust
+radicals show somewhat less variation; indeed the fractional                            grains. We can therefore rule out a difference in the
+abundance of atomic H is identical between the two. We note                             production efﬁciency of H2 on the porous grain as the cause
+also that the quantities of atomic H shown in the Table                                 of its greater H2 retention.
+correspond largely to H trapped within the bulk ice; the total,                             It is instructive also to consider the amount of “free” H2
+instantaneous population of free (surface) H atoms on the grains                        throughout each model, shown in Figure 6 (large grains). This is
+in any of the models hovers around one.                                                 a measure of the number of H2 molecules that are capable of
+    Comparison of the abundances of each chemical species                               undergoing diffusion or desorption, at whatever rate, and which
+between the porous and non-porous models of the same grain                              may therefore be classiﬁed speciﬁcally as surface species.
+size demonstrates an interesting outcome. Beginning with the                            Molecules that are not “free” are necessarily trapped under
+medium grains, the ﬁnal fractional abundances are fairly                                other species. The behavior of the free H2 is qualitatively
+consistent with one another for most species, especially stable                         similar to that of the total H2 population, and it also grows
+molecules. The one molecular abundance that stands out in                               strongly at early times in the porous grain models. The absolute
+comparison between porous and non-porous grains is that of                              number of free H2 molecules in the porous model reaches a peak
+molecular hydrogen, which is about two times greater in the                             of around 45 until late times, which is a factor ∼15 lower than the
+porous cases than it is in the non-porous cases, by the end of                          total H2 on the grain at that time. Over the same period in the
+the model runs. The absolute numbers of H2 on the grains are                            non-porous case, there is only a few free H2 molecules at any one
+on the order of hundreds, so the differences cannot be due to                           time, corresponding to roughly one in ﬁfty of the total H2 on
+random small-number ﬂuctuations. Consideration of the large                             that grain.
+porous and non-porous grains shows similar behavior for all                                 Clearly, the much greater absolute numbers of surface H 2
+species, while the discrepancy in the absolute abundance of H2                          on the porous grain indicates that those particular molecules
+is further exacerbated. Atomic H also shows a much stronger                             at least are stored on the surfaces of the open porous
+variation than the other atoms when comparing between porous                            structures that become closed off to outside chemical
+and non-porous grains.                                                                  inﬂuence by around interval 100. With such a build-up in
+    In order to pinpoint the cause of this, the time-dependence of                      surface H 2 abundances in the pores, it is natural that some H 2
+the H2 population may be examined. Figure 4 shows the absolute                          should become incorporated into the ice mantles that form
+populations of H2 for the large porous and non-porous grains,                           speciﬁcally within the pores (i.e., no longer free). Figure 7
+averaged over the three random number-seed runs for each case;                          shows an image of the H 2 present on the large porous grain at
+each of the individual runs is close to its mean curve. For most                        the end of one of the runs, with no other atoms, molecules, or
+intervals, the porous and non-porous grains show almost                                 grain material depicted. The image includes all H 2 molecules
+identical trends, except that the porous-grain model has a very                         present in three dimensions, not just a cross-section. The
+rapid up-tick at early times–times at which the porous grain-                           distribution of H 2 clearly favors the pore structures, although
+surface is still exposed. Ignoring this offset, there is otherwise                      some H 2 is still present in the outer mantles.
+
+
+Frontiers in Astronomy and Space Sciences | www.frontiersin.org                    11                                      April 2021 | Volume 8 | Article 643297
+Christianson and Garrod                                                                                                                    Chemistry on Porous Interstellar Dust
+
+
+
+
+ FIGURE 5 | The total count of hydrogen molecules formed in the model up to a given moment, vs. relative time intervals. All H2 formed is shown, regardless of
+ whether it is trapped in the ice, desorbed into the gas phase, or destroyed by chemical reactions. Data from the three runs for the large porous and non-porous grain
+ models are shown. Interval 1,000 corresponds to the end time of the models shown, which are shown individually for each model in Table 4.
+
+
+
+
+ FIGURE 6 | The amount of free molecular hydrogen present on the grain plotted vs. relative time interval, for the large porous and non-porous grain models. Free
+ species are able to undergo surface diffusion and desorption, but may reside on enclosed surfaces within pores. The solid lines show a moving average (of period 10)
+ over the three runs for either grain type, with the data from the individual runs plotted as individual points. Interval 1,000 corresponds to the end time of the models shown.
+
+
+
+   We again consider the feature seen in Figures 4–6 in which the                            depletion of those species. While, for example, atomic O
+amount of H2 (whether the amount on the grain, the number of                                 becomes less and less abundant in the gas phase over time,
+free molecules, or the total formed) increases over the last few                             due to its adsorption and incorporation into the ice mantle,
+hundred intervals. This effect is the result of the run-down in the                          the amount of gas-phase H stays the same; this means that for any
+gas-phase budget of species other than hydrogen, i.e. the                                    one adsorbed H atom, its surface reaction partner is increasingly
+
+
+Frontiers in Astronomy and Space Sciences | www.frontiersin.org                         12                                                April 2021 | Volume 8 | Article 643297
+Christianson and Garrod                                                                                                                    Chemistry on Porous Interstellar Dust
+
+
+
+                                                                                             likely to be another H atom, which drives up the H2 production
+                                                                                             rate. Meanwhile, the time required for a ﬁxed number of gas-
+                                                                                             phase atoms (or CO) to be adsorbed from the gas phase also rises,
+                                                                                             due to their smaller remaining budgets. The amount of time
+                                                                                             associated with each interval therefore lengthens (see Section
+                                                                                             2.2), making the increase in H2 molecules appear more dramatic.
+                                                                                                 Figure 8 shows the amount of free H2 on the grain, just as in
+                                                                                             Figure 6, but is shown here as a percentage of the total population
+                                                                                             of free species. Note that the number of free species in this model
+                                                                                             corresponds approximately to the number of species (atoms or
+                                                                                             molecules) present in the surface of the ice or on the surface of the
+                                                                                             grain (during the early stages before a mantle has built up). This
+                                                                                             count of surface species includes not only the outer surface but
+                                                                                             any enclosed surfaces that remain within the pores. As a fraction
+                                                                                             of the total, we see initially that the difference between the porous
+                                                                                             and non-porous grains is quite stark, as the pores in the grain
+                                                                                             material retain a substantial amount of H2. The difference gently
+                                                                                             declines for later intervals for two reasons: 1) much of the porous
+                                                                                             structure within the grain material becomes ﬁlled up and
+                                                                                             smoothed out, so that some of the surface H2 trapped there is
+                                                                                             locked into the bulk ice that resides in the grain pores, and 2) the
+                                                                                             outer surface of the ice mantle grows, so that the enclosed surfaces
+ FIGURE 7 | Ray-traced image of the large porous grain type at the ﬁnal                      that remain deep down in the grain/ice account for a smaller
+ stage of ice build-up showing only the H2 molecules and excluding the grain                 fraction of the total surface available. By the end of the two runs,
+ and all other ice species.                                                                  the percentage of surface coverage by H2 is similar (within a factor
+
+
+
+
+ FIGURE 8 | The percentage of free molecular hydrogen present on the grain as a function of all free species, plotted vs. relative time interval for the large porous and
+ non-porous grain models. Free species are able to undergo surface diffusion and desorption, but may reside on enclosed surfaces within pores. The solid lines show a
+ moving average (of period 10) over the three runs for either grain type, with the data from the individual runs plotted as individual points. Interval 1,000 corresponds to the
+ end time of the models shown.
+
+
+
+
+Frontiers in Astronomy and Space Sciences | www.frontiersin.org                         13                                                April 2021 | Volume 8 | Article 643297
+Christianson and Garrod                                                                                           Chemistry on Porous Interstellar Dust
+
+
+
+of 2); the difference that remains nevertheless corresponds to the           not become porous itself once the underlying pores are covered
+H2 that is trapped within porous structures, residing on their               over. This is because the heavier atoms in the model are still
+enclosed surfaces and unable to escape. Plotted as a percentage of           sufﬁciently mobile to ﬁnd strong binding sites for themselves,
+total coverage, the apparently dramatic rise in free H2 (seen in             including those located within the pores, prior to being
+Figure 6) is far more subdued in both models.                                hydrogenated by atomic H (which leads to a stronger surface
+                                                                             bond and much lower mobility, at which point that species
+                                                                             becomes ﬁxed).
+4 DISCUSSION                                                                     Why, then, should H2 be uniquely affected by the presence of
+                                                                             many strong binding sites within the pores? H2 is unique also in
+Aside from some small variations in fractional abundances,                   being a mobile surface species that is largely unreactive. It may
+neither the grain size nor porosity appear to have a major                   react indeed with OH, for example, but all of its few reactions
+effect on the grain-surface ice composition, except in the case              have an activation energy barrier. On the other hand, atoms like
+of H2. Atomic H is also retained to a somewhat higher degree on              H, O, C, and N, even though reasonably mobile, will react
+the porous grains, but the absolute numbers are relatively small             immediately upon meeting some other reactive species, ending
+compared with H2.                                                            their diffusion. Their diffusion path length on the surface is
+    Porous grains retain molecular hydrogen uniquely, either in              therefore limited by meetings with potential reaction partners,
+the ice mantles that form within the pores, or on the surfaces of            as well as by their somewhat slower diffusion rates (vs. their main
+the pore mantles, in cases where voids exist within the icy pores            reaction partner, atomic H). An H2 molecule, however, has the
+(having been partially ﬁlled and then closed over by ice). The               chance to sample a much larger fraction of the grain surface,
+porosity does not induce any greater production of H2 (or other              seeking out strong binding sites, with its main loss route
+stable molecules) on the grains; rather it acts simply to trap those         ultimately being desorption into the gas phase rather than
+molecules. However, even if the total H2 produced is essentially             reaction. As well as having a greater chance to ﬁnd those
+unchanged, it is a different question to ask whether the presence            strong sites, the lifetime against desorption of an H2 molecule
+of pores affects where on the grain that ﬁxed amount of H2 is                will be substantially increased if it does ﬁnd one.
+formed. Trapping of atomic hydrogen on pore surfaces could lead                  Given a large selection of strong binding sites on the grain, due
+to local production of H2 that may likewise become trapped;                  to their high mobility H2 molecules are most likely to ﬁll them.
+alternatively, H2 produced elsewhere on the grain could also                 The availability of a larger number of strong sites in the porous
+become trapped, following surface diffusion into the pores. Both             case therefore invites the retention of H2. When strongly bound
+are plausible explanations for the excess of trapped H2 in the               species are formed on top of the H2, or in close quarters, that H2
+pores and pore ices.                                                         becomes trapped. The disappearance of strong binding sites as the
+    As described by Garrod (2013a) in the case of porous ices                ices build up and become more uniform in structure removes this
+produced on smooth grains, the reason molecular hydrogen                     effect.
+becomes trapped in pores at all has to do with the effect of                     While the numbers of H2 being trapped in the present models
+surface structure on binding energies. The surface of a smooth               are on the order of hundreds, larger grains would likely store
+grain is ﬂatter; thus, fewer grain-surface binding partners                  proportionately more. Also, the model speciﬁcally leaves out the
+maintain close proximity to a given hydrogen molecule at any                 accretion of H2 directly from the gas phase; all of the trapped H2
+time. However, the interior of the pores is more irregular and               in the models must ﬁrst be formed on the grains through
+concave on very small scales, allowing more grain atoms or bulk-             chemical reactions. In reality, grains would be under a
+ice molecules to contribute to the binding energies and diffusion            constant ﬂood of H2 adsorption, even if the individual
+barriers experienced by a particle within that structure. The                lifetimes of those molecules were short. We should expect that
+resulting stronger binding site allows for the molecular                     any strong binding sites in the grain pores would be rapidly and
+hydrogen to be held within the pore for long enough for other                comprehensively ﬁlled by H2 in that case. The potential for
+ice material to cover it up, or at least to seal over the pore before        trapping could therefore be much higher in a more realistic
+it is able to escape. The larger proportion of “free” H2 molecules           simulation. Unfortunately, as the H2 abundance in the gas
+in the porous, vs. non-porous, grain models indicates that                   phase is around 1,000 times higher than the other species
+the sealing of porous voids is a non-negligible effect, although             collectively, at current computational speeds those simulations
+the complete incorporation of excess H2 into the pore ices is the            would take years rather than weeks.
+primary cause of retention.                                                      Similarly to molecular hydrogen, the trapping of other
+    Atomic hydrogen is mobile on the grain surfaces, but upon                unreactive, volatile species such as helium could also be
+entering a pore it may encounter a strong binding site and be                important. Interstellar He abundances are around 10% with
+retained there for a longer period than if it were in a weak binding         respect to total H (by number), and could therefore similarly
+site. The arrival of another H atom would convert it to H2,                  ﬂood the surface. Neon, as the next inert element, might also be
+allowing that molecule to be trapped in that site. It may be seen,           sufﬁciently mobile on the grain surfaces to ﬁnd strong binding
+though, that other molecules–whose progenitor-atoms such as O,               sites and therefore experience trapping. If these or other inert
+C and N are much less mobile on the grains–can also ﬁll up the               species could be trapped in the deepest layers of the ices, close to
+pores; the pores are not ﬁlled solely or even predominantly with             the grain surfaces themselves, then they could be retained on the
+H2. Also, the overall ice structure outside of the grain-pores does          grains long into the star formation process, even under warm
+
+
+Frontiers in Astronomy and Space Sciences | www.frontiersin.org         14                                       April 2021 | Volume 8 | Article 643297
+Christianson and Garrod                                                                                           Chemistry on Porous Interstellar Dust
+
+
+
+conditions where much of the ice material might have already                  dominant H2 formation mechanism under translucent and dark
+desorbed. Such a mechanism may be contrasted with the ice                     cloud conditions, while substantial water or other ice mantles
+annealing process explored by, e.g., Bar-Nun et al. (1987),                   are not expected to build up before visual extinctions greater
+whereby highly-porous water ice was used to trap Argon gas,                   than around 3 magnitudes (i.e., translucent) are achieved
+with the pores being closed over through a diffusive creeping                 (Whittet et al., 2001).
+mechanism of the ice at the pore openings.                                       Our model also uses only a simple, static treatment of the
+   It should be noted that it is speciﬁcally the microstructure of            physical conditions of dark clouds, ignoring the lower density
+the porous grains that is most important to the retention of H2, or           and visual extinction that would pertain at early times, and
+other volatiles similarly affected, in the models presented here.             which could lead to a somewhat higher dust temperature. The
+The coagulation of large, smooth grains would not likely produce              initial chemical conditions are also quite simple, with CO and
+such an effect. However, the presence of an icy coating on the                H2 assumed already to have formed in substantial quantities at
+grain pore surfaces may be just as effective as the bare grain itself         the time the models begin. The lack of a gas-phase chemistry
+in trapping H2, so long as the build-up of the ice within those               could also affect the results; it is possible, for example, that the
+pores allows the underlying microporous and/or irregular                      gas-phase production of water would lead to some component
+structure to be retained.                                                     of the surface water ice originating through direct deposition
+   The release of the chemical energy of surface reactions has                from the gas phase; such conditions would be a little closer to
+been suggested as a mechanism for both the general heating of a               those frequently employed in the laboratory for the study of
+dust grain and the non-thermal desorption of H2 in particular                 porous amorphous water ices, and might therefore lead to a
+(see e.g., the review of Wakelam et al., 2017a). Calculations of the          higher degree of porosity in the ices themselves that would not
+heating effect of H2 production on silicate grains through the                be associated directly with the grain material’s porosity.
+addition of H atoms by Navarro-Ruiz et al. (2014) suggested a                 However, past dark-cloud gas-grain chemical models by our
+strong inﬂuence on the temperatures of very small grains. Scaling             group (e.g., Garrod and Pauly, 2011) have not found any
+their calculations to the size of our “large”, 100 Å radius grains,           substantial contribution from gas-phase water in the build-up
+the expected change in temperature would be less than 0.1 K per               of the ice mantles, even under conditions of low extinction and
+H2 production event, with a time constant for the radiation of the            elevated dust-grain temperatures.
+excess energy of less than 1 μs, i.e., much faster than the rate of H2           The possibility of thermal desorption and re-deposition of
+production. The whole-grain effect of chemical heating (at least              water ice onto the dust grains in protoplanetary disks,
+via H2 formation) is therefore unlikely to have a signiﬁcant                  however, might provide a regime in which ices of
+inﬂuence on our models, although the somewhat smaller local                   substantial porosity could be formed, through direct
+structures produced in our porous grains could be more strongly               deposition rather than chemical formation on the grain
+affected. Chemical heating could affect the local structure of the            surfaces. H2 or other volatiles might be expected to be
+ice also; however, Oba et al. (2009) suggest that in the case of              trapped in such structures also.
+amorphous ice formation through surface chemical reactions, the
+structure is not inﬂuenced by this mechanism, in line with
+calculations by Kouchi et al. (1994).                                         5 CONCLUSION
+   The chemical energy of reactions could allow H2 formed on
+the grains to desorb through direct chemical desorption, although             Our chemical kinetic models of interstellar grain-surface
+in our models the desorption process follows explicit trajectories,           chemistry indicate that, given a highly porous dust grain,
+so that an H2 molecule desorbed in this way could certainly be re-            molecular hydrogen may be trapped in strong binding sites
+adsorbed. However, if the surface of the grain is indeed ﬂooded               caused by the irregular surface structure of the pore surfaces.
+with H2 molecules (see above), the inﬂuence explicitly of the H2              The coating of those pore surfaces with water and other
+formation process should be far less important than the diffusion             common dust-grain ice mantle constituents locks the H2
+of H2 into the pores. Indeed, the models presented here show that             into the ice, although the irregular surface structures of the
+the H2 does not need to be formed in situ within the pore                     ice itself continue to allow trapping until the pores are
+structures to become trapped there.                                           completely ﬁlled and the grain/ice takes on a more regular,
+   The kinetic models used here sample only a small region of                 spherical morphology. The closing over of the pores, creating
+parameter space in terms of grain size, porosity and small-scale              voids, is only a small part of the trapping effect, but a fraction
+structure/roughness. The simulated dust-grains are constructed                of the trapped H2 is found to be free on the surfaces of those
+crudely to produce high degrees of porosity. A more detailed                  enclosed voids. A full-scale treatment of H2 adsorption onto
+determination of the precise microstructures of interstellar dust             the grains using this microscopic treatment might be expected
+grains is therefore necessary to constrain the proposed effect                to exhibit even greater degrees of trapping. The trapping effect
+using chemical kinetic models. It is also the case that the carbon            could provide a means for other volatile and relatively inert
+atoms that constitute the grain material in our treatment are not             species to be retained on the grains, enclosed in the deepest ice
+allowed to participate in any way in the surface reactions; we do             layers. Such an effect would allow chemical species trapped
+not, for example, consider chemisorption in the production of                 under interstellar cloud conditions to be preserved in the ices
+H2 or other species. As discussed by Wakelam et al. (2017a),                  into much later stages in the star- and planet-formation
+reactions between physisorbed H atoms are likely to be the                    process.
+
+
+Frontiers in Astronomy and Space Sciences | www.frontiersin.org          15                                      April 2021 | Volume 8 | Article 643297
+Christianson and Garrod                                                                                                                       Chemistry on Porous Interstellar Dust
+
+
+
+
+DATA AVAILABILITY STATEMENT                                                                    FUNDING
+The raw data supporting the conclusions of this article will be                                This work was funded by the NASA Astrophysics
+made available by the authors, without undue reservation.                                      Research and Analysis program, through grant number
+                                                                                               NNX15AG07G.
+
+AUTHOR CONTRIBUTIONS
+                                                                                               ACKNOWLEDGMENTS
+DC ran computational models, analyzed the data, and co-wrote
+the manuscript. RG wrote the MIMICK computational code,                                        We thank the referees for comments and suggestions that
+helped analyze the data and co-wrote the manuscript.                                           improved this paper.
+
+
+                                                                                               Garrod, R. T., Wakelam, V., and Herbst, E. (2007). Non-thermal desorption from
+REFERENCES                                                                                        interstellar dust grains via exothermic surface reactions, Astron. Astrophys. 467,
+                                                                                                  1103–1115. doi:10.1051/0004-6361:20066704
+Accolla, M., Congiu, E., Manicò, G., Dulieu, F., Chaabouni, H., Lemaire, J. L., et al.         Gillespie, D. T. (1976). A general method for numerically simulating the stochastic
+   (2013). Morphology of the solid water synthesized through the pathway D + O2                   time evolution of coupled chemical reactions. J. Comput. Phys. 22, 403–434.
+   studied by the sensitive TPD technique. Month. Not. Royal Astro. Soc. 429,                     doi:10.1016/0021-9991(76)90041-3
+   3200–3206. doi:10.1093/mnras/sts578                                                         Gould, R. J., and Salpeter, E. E. (1963). The interstellar abundance of the hydrogen
+Acharyya, K., Hassel, G. E., and Herbst, E. (2011). The effects of grain size and grain           molecule. i. basic processes. Astrophys. J. 138, 393. doi:10.1086/147654
+   growth on the chemical evolution of cold dense clouds. Astrophys. J. 732, 15.               Hasegawa, T. I., Herbst, E., and Leung, C. M. (1992). Models of gas-grain chemistry
+   doi:10.1088/0004-637X/732/2/73                                                                 in dense interstellar clouds with complex organic molecules. Astrophys. J. 82,
+Agarwal, J., Müller, M., and Grün, E. (2007). Dust environment modelling of comet                 167. doi:10.1086/191713
+   67p/churyumov-gerasimenko. Spa. Sci. Rev. 128, 79–131. doi:10.1007/s11214-                  He, J., Acharyya, K., and Vidali, G. (2016a). Binding energy of molecules on water
+   006-9139-1                                                                                     ice: laboratory measurements and modeling. Lab. Measuremen. Model. 825, 89.
+Bar-Nun, A., Dror, J., Kochavi, E., and Laufer, D. (1987). Amorphous water ice and                doi:10.3847/0004-637X/825/2/89
+   its ability to trap gases, Phys. Rev. B. 35, 2427–2435. doi:10.1103/PhysRevB.35.            He, J., Acharyya, K., and Vidali, G. (2016b). Sticking of molecules on
+   2427                                                                                           nonporous amorphous water ice. Astrophys. J. 823, 56. doi:10.3847/
+Bergin, E. A., and Tafalla, M. (2007). Cold dark clouds: the initial conditions for               0004-637X/823/1/56
+   star formation, Annu. Rev. Astron. Astrophys. 45, 339–396. doi:10.1146/                     He, J., Clements, A. R., Emtiaz, S., Toriello, F., Garrod, R. T., and Vidali, G. (2019).
+   annurev.astro.45.071206.100404                                                                 The effective surface area of amorphous solid water measured by the infrared
+Boogert, A. C. A., Gerakines, P. A., and Whittet, D. C. B. (2015). Observations of                absorption of carbon monoxide, Astrophys. J. 878, 94. doi:10.3847/15384357/
+   the icy universe. Annu. Rev. Astron. Astrophys. 53, 541–581. doi:10.1146/                      ab1f6a
+   annurev-astro-082214-122348                                                                 Hollenbach, D., and Salpeter, E. E. (1971). Surface recombination of hydrogen
+Chaabouni, H., Bergeron, H., Baouche, S., Dulieu, F., Matar, E., Congiu, E., et al.               molecules. Surf. Recomb. Hyd. Mol. 163, 155. doi:10.1086/150754
+   (2012). Sticking coefﬁcient of hydrogen and deuterium on silicates under                    Jones, A. P., Ysard, N., Köhler, M., Fanciullo, L., Bocchio, M., Micelotta, E., et al.
+   interstellar conditions. Astron. Astrophys. 538, A128. doi:10.1051/0004-6361/                  (2014). The cycling of carbon into and out of dust. Farad. Discuss. 168, 313.
+   201117409                                                                                      doi:10.1039/C3FD00128H
+Clements, A. R., Berk, B., Cooke, I. R., and Garrod, R. T. (2018). Kinetic monte               Keane, J. V., Tielens, A. G., Boogert, A. C., Schutte, W. A., and Whittet, D. C. B.
+   carlo simulations of water ice porosity: extrapolations of deposition parameters               (2001). Ice absorption features in the 5–8 μm region toward embedded
+   from the laboratory to interstellar space. Phys. Chem. Chem. Phys. 20,                         protostars. Astron. Astrophys. 376, 254–270. doi:10.1051/0004-6361:
+   5553–5568. doi:10.1039/C7CP05966C                                                              20010936
+Cuppen, H. M., Ioppolo, S., Walsh, C., Lamberts, T., Semenov, D., Garrod, R. T.,               Kouchi, A., Yamamoto, T., Kozasa, T., Kuroda, T., and Greenberg, J. M. (1994).
+   et al. (2017). Grain surface models and data for astrochemistry. Spa. Sci. Rev.                Conditions for condensation and preservation of amorphous ice and
+   212, 1–58. doi:10.1007/s11214-016-0319-3                                                       crystallinity of astrophysical ices. Astron. Astrophys. 290, 1009–1018.
+Cuppen, H. M., Morata, O., and Herbst, E. (2006). Monte Carlo simulations of H2                Mannel, T., Bentley, M. S., Boakes, P. D., Jeszenszky, H., Ehrenfreund, P., Engrand,
+   formation on stochastically heated grains. Mon. Noti. Roy. Astronom. Soc. 367,                 C., et al. (2019). Dust of comet 67p/churyumov-gerasimenko collected by
+   1757–1765. doi:10.1111/j.1365-2966.2006.10079.x                                                rosetta/midas: classiﬁcation and extension to the nanometer scale. Astron.
+Dupuy, J. L., Lewis, S. P., and Stancil, P. C. (2016). A comprehensive study of                   Astrophys. 630, 14. doi:10.1051/0004-6361/201834851
+   hydrogen adsorbing to amorphous water ice: deﬁning adsorption in. Classi.                   Mathis, J. S. (1996). Dust models with tight abundance constraints. Astrophys. J.
+   Mol. Dyn. 831, 54. doi:10.3847/0004-637X/831/1/54                                              472, 643. doi:10.1086/178094
+Ferrero, S., Zamirri, L., Ceccarelli, C., Witzel, A., Rimola, A., and Ugliengo, P.             Mathis, J. S., Rumpl, W., and Nordsieck, K. H. (1977). The size distribution of
+   (2020). Binding energies of interstellar molecules on crystalline and amorphous                interstellar grains. Astrophys. J. 217, 425–433. doi:10.1086/155591
+   models of water ice by ab initio calculations, Astrophys. J. 904, 11. doi:10.3847/          Minissale, M., Dulieu, F., Cazaux, S., and Hocuk, S. (2016). Dust as interstellar
+   1538-4357/abb953                                                                               catalyst. I. Quanti. Chem. desorp. proce. 585, A24. doi:10.1051/0004-6361/
+Garrod, R. T. (2008). A new modiﬁed-rate approach for gas-grain chemical                          201525981
+   simulations. Astron. Astrophys. 491, 239–251. doi:10.1051/0004-6361:200810518               Navarro-Ruiz, J., Sodupe, M., Ugliengo, P., and Rimola, A. (2014). Interstellar h
+Garrod, R. T. (2013b). A three-phase chemical model of hot cores: the formation of                adsorption and h2 formation on the crystalline (010) forsterite surface: a b3lyp-
+   glycine. Astrophys. J. 765, 29. doi:10.1088/0004-637X/765/1/60                                 d2* periodic study. Phys. Chem. Chem. Phys. 16, 17447–17457. doi:10.1039/
+Garrod, R. T., and Pauly, T. (2011). On the formation of Co2 and other interstellar               C4CP00819G
+   ices. Astrophys. J. 735, 15. doi:10.1088/0004-637X/735/1/15                                 Oba, Y., Miyauchi, N., Hidaka, H., Chigai, T., Watanabe, N., and Kouchi, A. (2009).
+Garrod, R. T. (2013a). Three-dimensional, off-lattice monte carlo kinetics                        Formation of compact amorphous H2O ice by codeposition of hydrogen atoms
+   simulations of interstellar grain chemistry and ice structure. Astrophys. J.                   with oxygen molecules on grain surfaces, Astrophys. J. 701, 464–470. doi:10.
+   778, 14. doi:10.1088/0004-637X/778/2/158                                                       1088/0004-637X/701/1/464
+
+
+
+
+Frontiers in Astronomy and Space Sciences | www.frontiersin.org                           16                                                 April 2021 | Volume 8 | Article 643297
+Christianson and Garrod                                                                                                                     Chemistry on Porous Interstellar Dust
+
+
+
+Ormel, C. W., Paszun, D., Dominik, C., and Tielens, A. G. (2009). Dust coagulation           Senevirathne, B., Andersson, S., Dulieu, F., and Nyman, G. (2017). Hydrogen atom
+   and fragmentation in molecular clouds. i. how collisions between dust                        mobility, kinetic isotope effects and tunneling on interstellar ices (Ih and ASW).
+   aggregates alter the dust size distribution. Astron. Astrophys. 502, 845–869.                Mol. Astrophys. 6, 59–69. doi:10.1016/j.molap.2017.01.005
+   doi:10.1051/0004-6361/200811158                                                           Wakelam, V., Bron, E., Cazaux, S., Dulieu, F., Gry, C., Guillard, P., et al. (2017a). H2
+Ossenkopf, V. (1993). Dust coagulation in dense molecular clouds : the formation                formation on interstellar dust grains: the viewpoints of theory, experiments, models
+   of ﬂuffy aggregates. Astron. Astrophys. 280, 617–646.                                        and observations. Mole. Astrophys. 9, 1–36. doi:10.1016/j.molap.2017.11.001
+Pantaleone, S., Enrique-Romero, J., Ceccarelli, C., Ugliengo, P., Balucani, N., and          Wakelam, V., Loison, J. C., Mereau, R., and Ruaud, M. (2017b). Binding energies:
+   Rimola, A. (2020). Chemical desorption versus energy dissipation: insights                   new values and impact on the efﬁciency of chemical desorption. Mol. Astrophys.
+   from ab initio. Mol. Dyn. HCO.·Form. 897, 56. doi:10.3847/1538-4357/                         6, 22–35. doi:10.1016/j.molap.2017.01.002
+   ab8a4b                                                                                    Weingartner, J. C., and Draine, B. T. (2001). Dust grain-size distributions and
+Pauly, T., and Garrod, R. T. (2018). Modeling co, co2, and h2o ice abundances in the            extinction in the milky way, large magellanic cloud, and small magellanic cloud.
+   envelopes of young stellar objects in the magellanic clouds. Astrophys. J. 854,              Astrophys. J. 548, 296–309. doi:10.1086/318651
+   1613. doi:10.3847/1538-4357/aaa96a                                                        Whittet, D. C. B., Gerakines, P. A., Hough, J. H., and Shenoy, S. S. (2001).
+Pauly, T., and Garrod, R. T. (2016). The effects of grain size and temperature                  Interstellar extinction and polarization in the taurus dark clouds: the optical
+   distributions on the formation of interstellar ice mantles. Astrophys. J. 817, 16.           properties of dust near the diffuse/dense cloud interface. Astrophys. J. 547,
+   doi:10.3847/0004-637X/817/2/146                                                              872–884. doi:10.1086/318421
+Pirronello, V., Liu, C., Shen, L., and Vidali, G. (1997). Laboratory synthesis of
+   molecular hydrogen on surfaces of astrophysical interest. Lab. Synth. Mol.                Conﬂict of Interest: The authors declare that the research was conducted in the
+   Hydrogen Surf. Astrophys. Int. 475, L69–L72. doi:10.1086/310464                           absence of any commercial or ﬁnancial relationships that could be construed as a
+Potapov, A., Jäger, C., and Henning, T. (2020). Ice coverage of dust grains in cold          potential conﬂict of interest.
+   astrophysical environments. Phys. Rev. LettersPhys. Rev. Lett. 124, 221103.
+   doi:10.1103/PhysRevLett.124.221103                                                        Copyright © 2021 Christianson and Garrod. This is an open-access article
+Raut, U., Famá, M., Teolis, B. D., and Baragiola, R. A. (2007). Characterization of          distributed under the terms of the Creative Commons Attribution License (CC
+   porosity in vapor-deposited amorphous solid water by methane adsorption.                  BY). The use, distribution or reproduction in other forums is permitted, provided the
+   J. Chem. Phys. 127, 204713. doi:10.1063/1.2796166                                         original author(s) and the copyright owner(s) are credited and that the original
+Sandford, S. A., and Allamandola, L. J. (1990). The volume- and surface-binding              publication in this journal is cited, in accordance with accepted academic practice.
+   energies of ice systems containing CO, CO2 and H2O. Icarus 87, 188–192.                   No use, distribution or reproduction is permitted which does not comply with
+   doi:10.1016/0019-1035(90)90028-8                                                          these terms.
+
+
+
+
+Frontiers in Astronomy and Space Sciences | www.frontiersin.org                         17                                                 April 2021 | Volume 8 | Article 643297
+

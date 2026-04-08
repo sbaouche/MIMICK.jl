@@ -1,0 +1,6 @@
+reactant1,reactant2,product1,product2,activation_barrier_K,barrier_width_A,source
+H,H,H2,,,,Garrod 2013a Table 2
+O,O,O2,,,,Garrod 2013a Table 2
+H,O,OH,,,,Garrod 2013a Table 2
+H,OH,H2O,,,,Garrod 2013a Table 2
+OH,OH,H2O2,,,,Garrod 2013a Table 2
